@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotate a Leaked Key With Zero Downtime | SystemDesignLaws.xyz</title><meta name="description" content="2 valid keys, clients that reload and a revoke gated on traffic data keep every client online.">
+<link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-2/rotate-a-leaked-key-with-zero-downtime/"><meta property="og:type" content="article"><meta property="og:title" content="Rotate a Leaked Key With Zero Downtime">
+<meta property="og:description" content="2 valid keys, clients that reload and a revoke gated on traffic data keep every client online."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-2/rotate-a-leaked-key-with-zero-downtime/">
+<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Rotate a Leaked Key With Zero Downtime", "description": "2 valid keys, clients that reload and a revoke gated on traffic data keep every client online.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-2/rotate-a-leaked-key-with-zero-downtime/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
+.mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
+h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;color:#444;margin:0 0 6px}
+.by{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#777;text-transform:uppercase;margin:0 0 24px}
+h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
+.brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
+.cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+<body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
+<p class="kick">SDL Edition 2 &middot; Lead article</p>
+<h1>Rotate a Leaked Key With Zero Downtime</h1>
+<p class="dek">2 valid keys, clients that reload and a revoke gated on traffic data keep every client online.</p>
+<p class="by">By Jimmy Malhan &middot; Tue Dec 29, 2026 &middot; 2 min read</p>
+<div class="brief"><h2 style="margin-top:0">Idea in Brief</h2><p><strong>The Problem.</strong> A leaked key keeps working until someone retires it, and most teams fear the rotation more than the leak.</p><p><strong>Why It Happens.</strong> Teams lack a full list of the services that read the key, so 64% of valid secrets first found in 2022 still worked 4 years later (GitGuardian, State of Secrets Sprawl 2026).</p><p><strong>The Solution.</strong> A 4-step rotation with 2 live keys, clients that reload at run time, and a revoke step gated on traffic data.</p></div>
+<h2>Why this matters</h2>
+<p>GitGuardian's State of Secrets Sprawl 2026 counts 28,649,024 new hardcoded secrets on public GitHub in 2025, up 34% in 1 year. The same report finds that 64% of valid secrets first detected in 2022 still worked 4 years later, and that internal repositories are about 6x more likely than public ones to hold a hardcoded secret (32.2% vs 5.6%).</p>
+<p>The 64% figure is the design learning. Teams find the leak and the key keeps working, usually because the team lacks a full list of the services that read it.</p>
+<p>Good rotation design removes that fear.</p>
+<h2>First instinct: delete the commit</h2>
+<p>Rewriting git history keeps 3 copies in place: every existing clone, every fork and every scanner that already indexed the push. Rotation retires the value itself, so every copy becomes useless at once.</p>
+<p>Rotate first; history cleanup is optional hygiene afterwards.</p>
+<h2>The design: 4 steps, 2 live keys</h2>
+<p>AWS Secrets Manager documents a 4-step rotation, and the shape fits any secret store.</p>
+<p>#1 Create: store the new value as a pending version first, so a retried job reuses it.</p>
+<p>#2 Set: make the database or service accept the pending value, so old and new both work.</p>
+<p>#3 Test: log in with the pending value; a test error stops here with the current key still serving.</p>
+<p>#4 Finish: promote the new version to current and keep the old one labeled previous.</p>
+<p>The overlap in step 2 is the whole trick. Databases do it with 2 users that alternate; API providers do it by allowing 2 active keys per account.</p>
+<h2>The client side: reload without a restart</h2>
+<p>Read the secret from the store at run time through a client with a short cache TTL (5 to 15 minutes). On a 401 or a login error, refresh the cached secret and retry once.</p>
+<p>Log which key version each request used, by ID, without the value.</p>
+<h2>Revoke on data, then alert</h2>
+<p>When traffic on the previous key reaches 0 for a full cache TTL plus margin, revoke it. Any later use of the revoked key is a signal: a forgotten service or an outside party.</p>
+<p>Rotate on a schedule (every 30 to 90 days) so the path stays warm for the day an incident needs it.</p>
+<p><strong>Interview line:</strong> "2 keys live during the overlap, clients reload on an auth error, and I revoke the old key only after its traffic reads 0."</p>
+<p class="src">Sources: <a href="https://www.gitguardian.com/state-of-secrets-sprawl-report-2026">GitGuardian, The State of Secrets Sprawl 2026</a> &middot; <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda-functions.html">AWS Secrets Manager, Lambda rotation functions</a></p>
+<div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+</main></body></html>

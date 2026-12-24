@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The LLM Gateway Holds the Keys | SystemDesignLaws.xyz</title><meta name="description" content="1 front door for every model, and each app gets a key with its own budget.">
+<link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-4/the-llm-gateway-holds-the-keys/"><meta property="og:type" content="article"><meta property="og:title" content="The LLM Gateway Holds the Keys">
+<meta property="og:description" content="1 front door for every model, and each app gets a key with its own budget."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-4/the-llm-gateway-holds-the-keys/">
+<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The LLM Gateway Holds the Keys", "description": "1 front door for every model, and each app gets a key with its own budget.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-4/the-llm-gateway-holds-the-keys/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
+.mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
+h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;color:#444;margin:0 0 6px}
+.by{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#777;text-transform:uppercase;margin:0 0 24px}
+h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
+.brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
+.cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+<body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
+<p class="kick">SDL Edition 4 &middot; Lead article</p>
+<h1>The LLM Gateway Holds the Keys</h1>
+<p class="dek">1 front door for every model, and each app gets a key with its own budget.</p>
+<p class="by">By Jimmy Malhan &middot; Tue Jan 5, 2027 &middot; 2 min read</p>
+<div class="brief"><h2 style="margin-top:0">Idea in Brief</h2><p><strong>The Problem.</strong> Every app that calls a model provider holds its own copy of the provider key, so 1 rotation touches every app.</p><p><strong>Why It Happens.</strong> Teams add providers 1 app at a time, and each app copies the key it needs.</p><p><strong>The Solution.</strong> 1 LLM gateway holds every provider key, and each app gets a virtual key with its own budget and rate limit (LiteLLM docs).</p></div>
+<h2>The pattern</h2>
+<p>An LLM gateway is 1 front door for every model provider. Each app calls the gateway, and only the gateway calls OpenAI, Anthropic, Google or a self-hosted model.</p>
+<p>LiteLLM's virtual keys docs show the shape: an admin master key creates other keys; each app or team gets a virtual key (a stand-in the gateway checks); each key carries its own rate limits (tpm_limit, rpm_limit) and a max_budget; and the gateway tracks spend per key.</p>
+<p><strong>Here is the point: when 1 gateway serves every model, only the gateway holds the provider keys.</strong></p>
+<h2>The request path, step by step</h2>
+<p>#1 The app sends a request with its virtual key.</p>
+<p>#2 The gateway checks the key, its budget and its rate limit.</p>
+<p>#3 The gateway picks the model and reads that provider's key from a vault.</p>
+<p>#4 The gateway forwards the request and records spend for the virtual key.</p>
+<p>#5 The gateway logs metadata: who, model, tokens, latency, status.</p>
+<p>#6 The reply goes back to the app.</p>
+<h2>The trade-offs</h2>
+<p>1 rotation point: a provider key rotates in 1 system, and zero apps redeploy. Blast radius per app: 1 runaway app spends its own budget and every other app keeps running.</p>
+<p>1 high-value system: the gateway is now the custody point, so its access, uptime and logs carry the weight. 1 added hop: every call gains a network hop, usually single-digit milliseconds inside 1 region.</p>
+<h2>3 weak spots to name</h2>
+<p>#1 Provider keys copied into every app. Each copy is 1 more place a key escapes, and a rotation touches every app.</p>
+<p>The fix: apps hold virtual keys only.</p>
+<p>#2 The gateway log turns into a credential store. A gateway that logs full request bodies stores any key a user pasted into a prompt.</p>
+<p>The fix: log metadata by default, keep bodies off, and scan the log store for keys on a schedule.</p>
+<p>#3 The master key sits in a config file. The admin key that mints other keys is a root credential.</p>
+<p>The fix: keep it in a secrets manager, rotate it like root, and alert on every key it mints.</p>
+<p><strong>Interview line:</strong> "Apps hold virtual keys with budgets; 1 gateway holds the provider keys in a vault, logs metadata only, and is the single rotation point."</p>
+<p class="src">Sources: <a href="https://docs.litellm.ai/docs/proxy/virtual_keys">LiteLLM docs, virtual keys</a></p>
+<div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+</main></body></html>

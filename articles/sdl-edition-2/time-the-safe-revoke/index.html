@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time the Safe Revoke | SystemDesignLaws.xyz</title><meta name="description" content="Work out the earliest safe moment to revoke an old key.">
+<link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-2/time-the-safe-revoke/"><meta property="og:type" content="article"><meta property="og:title" content="Time the Safe Revoke">
+<meta property="og:description" content="Work out the earliest safe moment to revoke an old key."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-2/time-the-safe-revoke/">
+<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Time the Safe Revoke", "description": "Work out the earliest safe moment to revoke an old key.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-2/time-the-safe-revoke/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
+.mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
+h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;color:#444;margin:0 0 6px}
+.by{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#777;text-transform:uppercase;margin:0 0 24px}
+h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
+.brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
+.cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+<body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
+<p class="kick">SDL Edition 2 &middot; 5-minute drill</p>
+<h1>Time the Safe Revoke</h1>
+<p class="dek">Work out the earliest safe moment to revoke an old key.</p>
+<p class="by">By Jimmy Malhan &middot; Tue Dec 29, 2026 &middot; 1 min read</p>
+<p>Clients cache the secret for 15 minutes. The slowest batch job starts every hour, reads the key once at start and keeps it for its 1-hour run.</p>
+<p>The new key went current at 10:00.</p>
+<p>#1 The cache alone says revoke after 10:15 plus margin.</p>
+<p>#2 A batch run that started at 09:59 holds the old key until about 10:59, so the earliest safe revoke is after 11:00 plus margin.</p>
+<p>#3 The data decides: revoke once per-version metrics show 0 old-key requests for a full hour.</p>
+<p>The learning: the slowest reader sets the revoke time. Name that reader first in the interview.</p>
+<div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+</main></body></html>

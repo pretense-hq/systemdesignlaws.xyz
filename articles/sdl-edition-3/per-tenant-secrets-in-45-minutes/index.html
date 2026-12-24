@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Per-Tenant Secrets in 45 Minutes | SystemDesignLaws.xyz</title><meta name="description" content="2,000 customers, 6,000 keys and about 7 vault reads a second.">
+<link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-3/per-tenant-secrets-in-45-minutes/"><meta property="og:type" content="article"><meta property="og:title" content="Per-Tenant Secrets in 45 Minutes">
+<meta property="og:description" content="2,000 customers, 6,000 keys and about 7 vault reads a second."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-3/per-tenant-secrets-in-45-minutes/">
+<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Per-Tenant Secrets in 45 Minutes", "description": "2,000 customers, 6,000 keys and about 7 vault reads a second.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-3/per-tenant-secrets-in-45-minutes/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
+.mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
+h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;color:#444;margin:0 0 6px}
+.by{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#777;text-transform:uppercase;margin:0 0 24px}
+h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
+.brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
+.cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+<body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
+<p class="kick">SDL Edition 3 &middot; Interview recap</p>
+<h1>Per-Tenant Secrets in 45 Minutes</h1>
+<p class="dek">2,000 customers, 6,000 keys and about 7 vault reads a second.</p>
+<p class="by">By Jimmy Malhan &middot; Fri Jan 1, 2027 &middot; 1 min read</p>
+<p>The question: a SaaS app where each of 2,000 customers brings its own AI provider key. Every request uses the right tenant's key, and zero requests use another tenant's key.</p>
+<p>The napkin math: 2,000 tenants with 1 to 3 keys each is up to 6,000 secrets. A broker cache with a 5-minute lifetime keeps vault reads near 2,000 per 5 minutes, about 7 per second.</p>
+<p>The vault sizes by tenants and cache lifetime, and request rate barely moves it.</p>
+<p>The design: the edge authenticates the caller and stamps the tenant ID; every hop, queue message and job carries that ID; 1 key broker is the only reader of the vault; each tenant gets its own vault path and policy; the audit log records tenant ID, key ID and action, with zero key values. GitHub Actions already teaches the shape with secrets at the repository, environment and organization levels.</p>
+<p>3 first attempts that cost points:</p>
+<p>#1 1 shared provider key for every tenant (every tenant's spend and abuse land on 1 shared key).</p>
+<p>#2 The tenant ID read from the request body (a caller can name another tenant).</p>
+<p>#3 Keys in app config (every service reads every tenant's key).</p>
+<p class="src">Sources: <a href="https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions">GitHub Docs, using secrets in GitHub Actions</a></p>
+<div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+</main></body></html>
