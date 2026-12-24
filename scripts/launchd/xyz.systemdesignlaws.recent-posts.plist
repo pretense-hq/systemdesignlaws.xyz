@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- User agent (gui/501), Mondays 09:17 local. Install:
+     cp scripts/launchd/xyz.systemdesignlaws.recent-posts.plist ~/Library/LaunchAgents/
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/xyz.systemdesignlaws.recent-posts.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>xyz.systemdesignlaws.recent-posts</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/jimmymalhan/dev/Product1/systemdesignlaws.xyz/scripts/launchd/weekly_recent_posts.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>17</integer></dict>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string></dict>
+  <key>StandardOutPath</key><string>/Users/jimmymalhan/Library/Logs/sdl-recent-posts.log</string>
+  <key>StandardErrorPath</key><string>/Users/jimmymalhan/Library/Logs/sdl-recent-posts.log</string>
+</dict>
+</plist>
