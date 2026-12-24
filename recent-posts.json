@@ -1,45 +1,80 @@
 {
   "posts": [
     {
-      "title": "Real-time Updates",
-      "url": "https://systemdesignlaws.substack.com/p/real-time-updates",
-      "description": "- Real-time systems need two hops: server to client (WebSockets, SSE, long polling) and source to server (Pub/Su..."
+      "title": "Build Log: Why Our Proxy Swaps Secrets One Way",
+      "url": "https://systemdesignlaws.substack.com/p/build-log-why-our-proxy-swaps-secrets",
+      "description": "A founder build log: the attack that made our AI proxy asymmetric by design."
     },
     {
-      "title": "Multi-step Processes",
-      "url": "https://systemdesignlaws.substack.com/p/multi-step-processes",
-      "description": "- Multi-step processes fail halfway: payment charged but inventory not reserved. Use workflow engines like Tempo..."
+      "title": "6 System Design Myths Interviewers Catch",
+      "url": "https://systemdesignlaws.substack.com/p/6-system-design-myths-interviewers",
+      "description": "6 lines that sound senior and cost points, with the accurate version to say in the room."
     },
     {
-      "title": "Dealing with Contention",
-      "url": "https://systemdesignlaws.substack.com/p/dealing-with-contention",
-      "description": "- Fix race conditions with atomicity, locks, or optimistic concurrency. Scale to distributed coordination when m..."
+      "title": "Mock Interview: Design a Notification System",
+      "url": "https://systemdesignlaws.substack.com/p/mock-interview-design-a-notification",
+      "description": "A full 45-minute mock interview, written as a transcript, with the moves called out."
     },
     {
-      "title": "Caching for System Design Interviews",
-      "url": "https://systemdesignlaws.substack.com/p/caching-for-system-design-interviews",
-      "description": "- Caching cuts latency 50x and reduces DB load by 95%+. Cache-aside with Redis is the default. Layer CDN for glo..."
+      "title": "Napkin Math: Size a URL Shortener in 10 Minutes",
+      "url": "https://systemdesignlaws.substack.com/p/napkin-math-size-a-url-shortener",
+      "description": "5 numbers size the whole system. A worksheet you fill in before you read the answers."
     },
     {
-      "title": "Managing Long-Running Tasks",
-      "url": "https://systemdesignlaws.substack.com/p/managing-long-running-tasks",
-      "description": "- When a task takes more than a few seconds, do not make the client wait. Accept the request immediately (return..."
+      "title": "Kafka for System Design Interviews",
+      "url": "https://systemdesignlaws.substack.com/p/kafka-for-system-design-interviews",
+      "description": "Partitions, offsets, consumer groups, acks=all and the arithmetic behind 100k msgs/s - what to say when the interviewer says Kafka."
     },
     {
-      "title": "Handling Large Blobs",
-      "url": "https://systemdesignlaws.substack.com/p/handling-large-blobs",
-      "description": "- Files should never pass through your application server. Use presigned URLs for direct upload to object storag..."
+      "title": "Database Indexing for System Design Interviews",
+      "url": "https://systemdesignlaws.substack.com/p/database-indexing-for-system-design",
+      "description": "A 100 M row lookup reads 20 GB or 4 pages. B-trees, clustered vs secondary, leftmost prefix, covering indexes, write cost, LSM."
     },
     {
-      "title": "Scaling Writes",
-      "url": "https://systemdesignlaws.substack.com/p/scaling-writes",
-      "description": "- Scale writes in four tiers: vertical scaling with write-optimized databases, sharding to spread load, queues a..."
+      "title": "CAP Theorem for System Design Interviews",
+      "url": "https://systemdesignlaws.substack.com/p/cap-theorem-for-system-design-interviews",
+      "description": "Partitions are a given. The real choice is what each kind of data does during the split, and what it costs when the network is fine."
     },
     {
-      "title": "Scaling Reads",
-      "url": "https://systemdesignlaws.substack.com/p/scaling-reads",
-      "description": "- Reads dominate writes 100:1. Scale in three tiers: optimize the database (indexing, denormalization), scale ho..."
+      "title": "Sharding for System Design Interviews",
+      "url": "https://systemdesignlaws.substack.com/p/sharding-for-system-design-interviews",
+      "description": "Why one primary runs out at 10k writes/s, how to pick a shard key, pre-split into 1,024 logical shards, and handle cross-shard queries."
+    },
+    {
+      "title": "Samsung's ChatGPT Incidents: A Ban Moves the Traffic, a Gateway Controls It",
+      "url": "https://systemdesignlaws.substack.com/p/samsungs-chatgpt-incidents-a-ban",
+      "description": "Why a ban moves AI traffic to personal phones, and how a controlled egress path keeps it visible and governed."
+    },
+    {
+      "title": "A Share Link Is a Credential: The Microsoft 38 TB SAS Token",
+      "url": "https://systemdesignlaws.substack.com/p/a-share-link-is-a-credential-the",
+      "description": "What Microsoft's 2023 SAS token exposure teaches about presigned URLs: scope, permissions, expiry and revocation."
+    },
+    {
+      "title": "A Repo Setting Chose Where Claude Code Sent Your API Key",
+      "url": "https://systemdesignlaws.substack.com/p/a-repo-setting-chose-where-claude",
+      "description": "CVE-2026-21852 and what a repo settings file teaches about trust prompts, base URLs and pinning credentials to one host."
+    },
+    {
+      "title": "CamoLeak: The Chat Answer Was the Exfiltration Channel",
+      "url": "https://systemdesignlaws.substack.com/p/camoleak-the-chat-answer-was-the",
+      "description": "How hidden PR text turned Copilot Chat answers into an exfiltration channel, and five fixes for any LLM that renders its output."
+    },
+    {
+      "title": "API Gateway for System Design Interviews",
+      "url": "https://systemdesignlaws.substack.com/p/api-gateway-for-system-design-interviews",
+      "description": "One front door for routing, auth, rate limits and TLS, plus the egress gateway on the way out"
+    },
+    {
+      "title": "Design a Distributed Rate Limiter",
+      "url": "https://systemdesignlaws.substack.com/p/design-a-distributed-rate-limiter",
+      "description": "Sharded Redis, one atomic Lua script, token bucket by default, and a plan for when Redis is down"
+    },
+    {
+      "title": "Consistent Hashing",
+      "url": "https://systemdesignlaws.substack.com/p/consistent-hashing",
+      "description": "Add one server and move about 20% of keys: the ring, virtual nodes and replicas, ready for interviews"
     }
   ],
-  "updated": "2026-08-08T12:46:15Z"
+  "updated": "2026-12-24T08:38:39Z"
 }
