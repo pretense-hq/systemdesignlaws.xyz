@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Replication Lag: Where Your Write Went | SystemDesignLaws.xyz</title><meta name="description" content="A follower can trail the leader by a second, and 4 read rules close that window.">
+<link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-1/replication-lag-where-your-write-went/"><meta property="og:type" content="article"><meta property="og:title" content="Replication Lag: Where Your Write Went">
+<meta property="og:description" content="A follower can trail the leader by a second, and 4 read rules close that window."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-1/replication-lag-where-your-write-went/">
+<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Replication Lag: Where Your Write Went", "description": "A follower can trail the leader by a second, and 4 read rules close that window.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-1/replication-lag-where-your-write-went/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
+.mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
+h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;color:#444;margin:0 0 6px}
+.by{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#777;text-transform:uppercase;margin:0 0 24px}
+h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
+.brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
+.cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+<body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
+<p class="kick">SDL Edition 1 &middot; Lead article</p>
+<h1>Replication Lag: Where Your Write Went</h1>
+<p class="dek">A follower can trail the leader by a second, and 4 read rules close that window.</p>
+<p class="by">By Jimmy Malhan &middot; Fri Dec 25, 2026 &middot; 2 min read</p>
+<div class="brief"><h2 style="margin-top:0">Idea in Brief</h2><p><strong>The Problem.</strong> A user saves a change, reloads, and sees the old value, because the read landed on a follower that trails the leader.</p><p><strong>Why It Happens.</strong> Leader-follower replication is asynchronous by default, so a short delay (usually under 1 second, per the PostgreSQL docs) sits between a commit and the copy.</p><p><strong>The Solution.</strong> 4 read rules close that window for the user who just wrote: a time window, a log position, a pinned follower and leader reads for critical screens.</p></div>
+<h2>The setup: 1 leader, many followers</h2>
+<p>The leader takes every write and appends it to its write-ahead log (WAL, the ordered change journal). Followers receive that log as a stream and apply it in order.</p>
+<p>Reads go to followers, so read capacity grows with each follower.</p>
+<p>The PostgreSQL docs name the catch: streaming replication is asynchronous by default, so a small delay sits between a commit on the primary and the change showing on the standby. The delay is usually under 1 second.</p>
+<p>A user who clicks Save and refreshes inside that second sees the old data.</p>
+<h2>The bug, step by step</h2>
+<p>#1 The user updates a display name. The write commits on the leader.</p>
+<p>#2 The app redirects to the profile page.</p>
+<p>#3 The read lands on a follower that trails by 400 ms.</p>
+<p>#4 The page shows the old name, the user saves again, and support gets a ticket. The data is safe. The read simply arrived before the change did.</p>
+<h2>4 read rules that close the window</h2>
+<p><strong>Rule 1, read-your-writes by time window.</strong> After a write, send that user's reads to the leader for a fixed window, such as 10 seconds. Cost: extra leader reads right after writes.</p>
+<p><strong>Rule 2, read-your-writes by log position.</strong> Record the leader's log position after the write (in Postgres, the LSN, the log sequence number). Route the read to a follower at or past that position.</p>
+<p>Cost: the app tracks a position per session.</p>
+<p><strong>Rule 3, monotonic reads.</strong> Pin each user to 1 follower by hashing the user ID, so time only moves forward for that user. Cost: a follower restart moves users and needs a catch-up check.</p>
+<p><strong>Rule 4, leader reads for critical screens.</strong> Checkout totals, balances and permission checks read from the leader every time. Cost: those screens skip read scaling.</p>
+<p>Pick per screen. A news feed tolerates lag.</p>
+<p>A settings page uses Rule 1 or 2. A balance uses Rule 4.</p>
+<h2>Sync vs async: the failover trade</h2>
+<p>With async replication, the leader confirms a commit before any follower has it, so a crash can drop the last commits; the gap grows with the lag at failover time. With sync replication, each commit waits for the standby, so data loss needs both machines to fail together, and every commit pays a network round trip.</p>
+<p>The common middle ground: 1 synchronous follower in-region for durability, plus async followers for read scale and a remote region for disaster recovery.</p>
+<p><strong>Interview line:</strong> "Followers add read capacity; I name the lag and pick a read rule per screen, and payments read from the leader."</p>
+<p class="src">Sources: <a href="https://www.postgresql.org/docs/current/warm-standby.html">PostgreSQL documentation, Log-Shipping Standby Servers</a></p>
+<div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+</main></body></html>

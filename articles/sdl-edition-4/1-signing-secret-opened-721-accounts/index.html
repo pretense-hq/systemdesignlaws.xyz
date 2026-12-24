@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1 Signing Secret Opened 721 Accounts | SystemDesignLaws.xyz</title><meta name="description" content="Mem0&#x27;s postmortem on forged sign-ins and the fixes made the next day.">
+<link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-4/1-signing-secret-opened-721-accounts/"><meta property="og:type" content="article"><meta property="og:title" content="1 Signing Secret Opened 721 Accounts">
+<meta property="og:description" content="Mem0&#x27;s postmortem on forged sign-ins and the fixes made the next day."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-4/1-signing-secret-opened-721-accounts/">
+<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "1 Signing Secret Opened 721 Accounts", "description": "Mem0's postmortem on forged sign-ins and the fixes made the next day.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-4/1-signing-secret-opened-721-accounts/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
+.mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
+h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;color:#444;margin:0 0 6px}
+.by{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#777;text-transform:uppercase;margin:0 0 24px}
+h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
+.brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
+.cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+<body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
+<p class="kick">SDL Edition 4 &middot; 2026 news</p>
+<h1>1 Signing Secret Opened 721 Accounts</h1>
+<p class="dek">Mem0&#x27;s postmortem on forged sign-ins and the fixes made the next day.</p>
+<p class="by">By Jimmy Malhan &middot; Tue Jan 5, 2027 &middot; 1 min read</p>
+<p>Mem0 published a postmortem dated Dec 18, 2026. From Dec 6 to Dec 8, an outside party used an internal Mem0 secret to forge session cookies, which the system accepted as proof of sign-in, with zero login emails and zero customer credentials.</p>
+<p>721 accounts were accessed. The party created new API keys (left unused) and changed model settings for customers who bring their own provider keys.</p>
+<p>Mem0 states the stored provider keys were encrypted, with zero evidence of key values being read.</p>
+<p>The fixes, made Dec 9: rotate the secret, sign out every user, revoke all refresh tokens and the new API keys, move sign-in links off the shared secret, and add rate limits plus alerts on unusual sign-ins.</p>
+<p>The design learning pairs with the lead: a session-signing secret is a master key. Keep it in a secrets manager, scope it to 1 purpose, rotate it on a schedule, and encrypt every customer key at rest so 1 leaked secret reaches settings and stops short of key values.</p>
+<p class="src">Sources: <a href="https://mem0.ai/blog/postmortem-december-2026-security-incident">Mem0 postmortem, Dec 18, 2026</a></p>
+<div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+</main></body></html>

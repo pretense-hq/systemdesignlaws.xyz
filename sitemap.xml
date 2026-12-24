@@ -1,4 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://systemdesignlaws.xyz/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-1/replication-lag-where-your-write-went/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-1/a-forgotten-replication-slot-filled-1-45-tb/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-1/napkin-math-for-a-stuck-replica/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-2/rotate-a-leaked-key-with-zero-downtime/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-2/a-credential-rotation-dropped-migration-writes/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-2/time-the-safe-revoke/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-3/design-an-agent-sandbox/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-3/per-tenant-secrets-in-45-minutes/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-3/myths-7-to-9-load-balancers-kafka-retries/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-3/a-credential-outlived-its-owners-access/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-3/size-10-000-agents-on-a-napkin/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-4/the-llm-gateway-holds-the-keys/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-4/programmatic-tool-calling-results-stay-in-the-sandbox/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-4/myths-10-to-12-rate-limits-uuids-slow-queries/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-4/1-signing-secret-opened-721-accounts/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-4/count-the-keyholders/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-5/fail-small-guard-rails-for-cleanup-jobs/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-5/a-job-scheduler-in-45-minutes/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-5/myths-13-to-15-autoscaling-replicas-availability-math/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-5/1-empty-flag-withdrew-1-100-prefixes/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-5/set-the-breaker/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/a-distributed-cache-in-45-minutes/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/myths-16-to-18-hot-keys-ttls-2-phase-commit/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/1-deleted-line-leaked-every-ipv6-route/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/count-the-moved-keys/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-7/rate-limiting-at-scale-budget-every-agent/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-7/myths-19-to-21-agent-rules-retries-keys/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-7/1-found-token-deleted-a-production-volume/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-7/size-the-agent-budget/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-8/6-learnings-for-running-ai-agents-in-production/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-8/an-ai-agent-gateway-in-45-minutes/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-8/myths-22-to-24-backups-humans-more-agents/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-8/1-terraform-destroy-took-the-whole-platform/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-8/shrink-the-loss-window/</loc><changefreq>weekly</changefreq></url>
 </urlset>

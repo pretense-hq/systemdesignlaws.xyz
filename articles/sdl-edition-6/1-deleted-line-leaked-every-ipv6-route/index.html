@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1 Deleted Line Leaked Every IPv6 Route | SystemDesignLaws.xyz</title><meta name="description" content="Cloudflare traced a 25-minute route leak to an export rule that matched more after an edit (Cloudflare, Jan 22, 2026).">
+<link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-6/1-deleted-line-leaked-every-ipv6-route/"><meta property="og:type" content="article"><meta property="og:title" content="1 Deleted Line Leaked Every IPv6 Route">
+<meta property="og:description" content="Cloudflare traced a 25-minute route leak to an export rule that matched more after an edit (Cloudflare, Jan 22, 2026)."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-6/1-deleted-line-leaked-every-ipv6-route/">
+<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "1 Deleted Line Leaked Every IPv6 Route", "description": "Cloudflare traced a 25-minute route leak to an export rule that matched more after an edit (Cloudflare, Jan 22, 2026).", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-6/1-deleted-line-leaked-every-ipv6-route/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
+.mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
+h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;color:#444;margin:0 0 6px}
+.by{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#777;text-transform:uppercase;margin:0 0 24px}
+h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
+.brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
+.cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+<body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
+<p class="kick">SDL Edition 6 &middot; 2026 news</p>
+<h1>1 Deleted Line Leaked Every IPv6 Route</h1>
+<p class="dek">Cloudflare traced a 25-minute route leak to an export rule that matched more after an edit (Cloudflare, Jan 22, 2026).</p>
+<p class="by">By Jimmy Malhan &middot; Tue Jan 12, 2027 &middot; 1 min read</p>
+<p>Cloudflare published a postmortem for Jan 22, 2026. A change meant to stop announcing 1 Bogota data center from Miami deleted a prefix list from 9 export policies on a Miami router.</p>
+<p>Each edited rule was left matching "route-type internal" and then accepting, so it matched every internal route. From 20:25 to 20:50 UTC, the router announced every IPv6 prefix Cloudflare carries on its backbone to its peers and transit providers in Miami.</p>
+<p>Traffic from outside networks was pulled through Miami, links to Atlanta congested, and router filters dropped about 12 Gbps at peak. An operator reverted the config and paused automation on that router.</p>
+<p>The fixes include CI checks that flag empty or wide-open policy terms, and BGP community rules that reject provider and peer routes on external exports. The learning echoes Edition 5: deleting a filter widens a match, so the check runs on the final rule, not on the diff.</p>
+<p class="src">Sources: <a href="https://blog.cloudflare.com/route-leak-incident-january-22-2026">Cloudflare, route leak incident on January 22, 2026</a></p>
+<div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+</main></body></html>

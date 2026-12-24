@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6 Learnings for Running AI Agents in Production | SystemDesignLaws.xyz</title><meta name="description" content="Building a proxy that sits between coding agents and models taught 6 rules that hold at any scale.">
+<link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-8/6-learnings-for-running-ai-agents-in-production/"><meta property="og:type" content="article"><meta property="og:title" content="6 Learnings for Running AI Agents in Production">
+<meta property="og:description" content="Building a proxy that sits between coding agents and models taught 6 rules that hold at any scale."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-8/6-learnings-for-running-ai-agents-in-production/">
+<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "6 Learnings for Running AI Agents in Production", "description": "Building a proxy that sits between coding agents and models taught 6 rules that hold at any scale.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-8/6-learnings-for-running-ai-agents-in-production/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
+.mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
+h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;color:#444;margin:0 0 6px}
+.by{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#777;text-transform:uppercase;margin:0 0 24px}
+h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
+.brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
+.cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+<body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
+<p class="kick">SDL Edition 8 &middot; Lead article</p>
+<h1>6 Learnings for Running AI Agents in Production</h1>
+<p class="dek">Building a proxy that sits between coding agents and models taught 6 rules that hold at any scale.</p>
+<p class="by">By Jimmy Malhan &middot; Tue Jan 19, 2027 &middot; 2 min read</p>
+<div class="brief"><h2 style="margin-top:0">Idea in Brief</h2><p><strong>The Problem.</strong> An AI agent in production runs commands, spawns helpers and reports its own success. Each of those 3 habits fails quietly at scale.</p><p><strong>Why It Happens.</strong> Teams supervise the prompt and trust the agent's own report, while the real risk sits in process trees, credentials, missing data and meters.</p><p><strong>The Solution.</strong> 6 rules, each learned while building Pretense (a local proxy for AI coding agents) in 2026.</p></div>
+<h2>Rule 1: supervise the whole process tree</h2>
+<p>On Nov 9, 2026, a background agent failed with "connection refused". The cause: a helper daemon (a process that keeps running in the background) outlived the wrapper that started it and kept calling a local port that had closed.</p>
+<p>The fix (release 0.6.82) handed the port to a detached successor before the wrapper exited. <strong>Agents spawn children, so the supervisor tracks every child, not 1 process.</strong></p>
+<h2>Rule 2: absence is never success</h2>
+<p>A scan that examined 0 files must say so. Pretense's scanner exits with code 3 for "examined nothing", kept apart from code 0 for "clean".</p>
+<p>An agent that reads exit 0 as success needs that difference.</p>
+<h2>Rule 3: verify the agent&#x27;s own report</h2>
+<p>An agent once concluded it had corrupted a file and moved to discard 96 lines of good work (Aug 22, 2026). Derived checks on the real bytes (a type check, a byte count, a sha256 hash) showed the file was correct.</p>
+<p>Check the bytes before acting on the story.</p>
+<h2>Rule 4: prove each test can fail</h2>
+<p>A test that passes with the feature deleted proves nothing. Before a Dec 15, 2026 deploy, 6 source files were reverted and 17 tests failed; with the files put back, 100 of 100 passed.</p>
+<p>That red-then-green pair is the proof.</p>
+<h2>Rule 5: scope the credential, not the prompt</h2>
+<p>The 2026 Railway and DataTalks.Club cases (Editions 7 and 8) share 1 root: the agent held a credential that reached production. Short-lived, task-scoped tokens turn a bad command into a failed call.</p>
+<h2>Rule 6: meter durably</h2>
+<p>Auditing a usage meter in Aug 2026 taught 1 more rule: a fire-and-forget counter (send and move on) drops events under load, so it under-counts at peak. Counts worth billing need a durable local spool, an idempotency key (1 ID per event, counted once) and a daily reconciliation.</p>
+<p><strong>Interview line:</strong> "I supervise the process tree, treat 0 results as a distinct state, verify with derived checks, prove tests fail, scope credentials and meter durably."</p>
+<div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+</main></body></html>

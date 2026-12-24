@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fail Small: Guard Rails for Cleanup Jobs | SystemDesignLaws.xyz</title><meta name="description" content="A background job that deletes data needs 4 guard rails, because 1 empty filter can select everything.">
+<link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-5/fail-small-guard-rails-for-cleanup-jobs/"><meta property="og:type" content="article"><meta property="og:title" content="Fail Small: Guard Rails for Cleanup Jobs">
+<meta property="og:description" content="A background job that deletes data needs 4 guard rails, because 1 empty filter can select everything."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-5/fail-small-guard-rails-for-cleanup-jobs/">
+<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Fail Small: Guard Rails for Cleanup Jobs", "description": "A background job that deletes data needs 4 guard rails, because 1 empty filter can select everything.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-5/fail-small-guard-rails-for-cleanup-jobs/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
+.mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
+h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;color:#444;margin:0 0 6px}
+.by{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#777;text-transform:uppercase;margin:0 0 24px}
+h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
+.brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
+.cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+<body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
+<p class="kick">SDL Edition 5 &middot; Lead article</p>
+<h1>Fail Small: Guard Rails for Cleanup Jobs</h1>
+<p class="dek">A background job that deletes data needs 4 guard rails, because 1 empty filter can select everything.</p>
+<p class="by">By Jimmy Malhan &middot; Fri Jan 8, 2027 &middot; 1 min read</p>
+<div class="brief"><h2 style="margin-top:0">Idea in Brief</h2><p><strong>The Problem.</strong> A cleanup job (a scheduled task that deletes or withdraws data) runs with nobody watching, so 1 bad input reaches every record on its list.</p><p><strong>Why It Happens.</strong> An ambiguous filter can fall back to "return all", and the first sign of trouble is often a customer report.</p><p><strong>The Solution.</strong> 4 guard rails: explicit input, a size check, a circuit breaker on deletes, and a staged rollout with snapshot rollback.</p></div>
+<h2>Why cleanup jobs carry outsized weight</h2>
+<p>A user-facing request touches 1 record and 1 customer. A cleanup job loops over a list, so 1 wrong list touches every record on that list.</p>
+<p>The job also runs on a timer, so the first sign of a defect is often a customer report, well after the job finished its loop.</p>
+<h2>4 guard rails</h2>
+<p><strong>Rail 1, explicit input.</strong> The job sends an exact filter value (pending_delete=true), and the API rejects a flag with an empty value. An ambiguous query that falls back to "return all" turns a cleanup into a wipe.</p>
+<p><strong>Rail 2, a size check before acting.</strong> The job compares the batch to a normal day. A run that selects 1,000x more rows than usual halts and pages the owner.</p>
+<p><strong>Rail 3, a circuit breaker on deletes.</strong> The breaker counts deletions per minute and stops the job past a set rate or a set share of the total.</p>
+<p><strong>Rail 4, staged rollout with fast rollback.</strong> The job acts on 1 region or 1% of customers first, checks health signals, then widens. A snapshot of the last good state allows a rollback per customer or for everyone.</p>
+<h2>Where the rails live</h2>
+<p>Rail 1 lives in the API schema (typed flags, validated on every call). Rails 2 and 3 live in the job runner.</p>
+<p>Rail 4 lives in the deploy system, the same place code rollouts already pass through health gates.</p>
+<p><strong>Interview line:</strong> "Every destructive job validates its input, checks batch size, trips a breaker on rate and rolls out by stage, so the worst case stays 1 slice."</p>
+<p class="src">Sources: <a href="https://blog.cloudflare.com/cloudflare-outage-february-20-2026/">Cloudflare, outage on February 20, 2026</a></p>
+<div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+</main></body></html>
