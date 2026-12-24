@@ -37,6 +37,7 @@ h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:
 <h2>Rule 6: meter durably</h2>
 <p>Auditing a usage meter in Aug 2026 taught 1 more rule: a fire-and-forget counter (send and move on) drops events under load, so it under-counts at peak. Counts worth billing need a durable local spool, an idempotency key (1 ID per event, counted once) and a daily reconciliation.</p>
 <p><strong>Interview line:</strong> "I supervise the process tree, treat 0 results as a distinct state, verify with derived checks, prove tests fail, scope credentials and meter durably."</p>
+<p class="src">Sources: <a href="https://blog.railway.com/p/your-ai-wants-to-nuke-your-database">Railway, Apr 29, 2026</a> &middot; <a href="https://aishippingblog.com/p/how-i-dropped-our-production-database">Alexey Grigorev, Mar 6, 2026</a></p>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
 <p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
 </main></body></html>
