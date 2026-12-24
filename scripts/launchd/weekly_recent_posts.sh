@@ -23,7 +23,11 @@ rm -f feed.xml
 # The "updated" stamp alone is not a change worth a PR.
 if git diff --quiet -- index.html && [ "$(git diff -U0 -- recent-posts.json | command grep -c '^[+-] *"\(title\|url\|description\)"')" = 0 ]; then
   echo "No new posts; no PR."
-  git branch -D "$BRANCH" >/dev/null 2>&1 || true
+  # Remove the worktree first (a checked-out branch cannot be deleted), then
+  # delete the unchanged branch with -d only (never force).
+  trap - EXIT
+  cd "$REPO" && git worktree remove "$WT"
+  git branch -d "$BRANCH" >/dev/null 2>&1 || echo "branch $BRANCH kept (git branch -d refused)"
   exit 0
 fi
 git add recent-posts.json index.html
