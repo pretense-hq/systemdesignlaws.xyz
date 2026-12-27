@@ -1,6 +1,8 @@
 # Your AI Gateway Logs Are a Credential Store
 
-**TL;DR** - On October 21, 2026, attackers published a poisoned LiteLLM 1.107.0 using GitHub tokens that LiteLLM believes leaked through its own AI gateway logs. The lesson is architectural: any box that records prompts and responses records whatever secrets ride inside them. Swap secrets before they leave the laptop, log metadata by default, and keep agent tokens short-lived.
+**Correction, December 27, 2026:** this issue said LiteLLM believed its GitHub tokens leaked through gateway logs. On October 23, 2026, before this issue was published, LiteLLM [corrected that account](https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain): the first token came from a different service, reached with an admin key that had been left in a public repository and never revoked. The advice on what to log still stands.
+
+**TL;DR** - On October 21, 2026, attackers published a poisoned LiteLLM 1.107.0 using stolen GitHub tokens. (Corrected December 27, 2026: the tokens did not come from its gateway logs.) The advice here is general: any box that records prompts and responses records whatever secrets ride inside them. Swap secrets before they leave the laptop, log metadata by default, and keep agent tokens short-lived.
 
 >> 30-second version: "An AI gateway sees every prompt and every answer. If it logs bodies, its log store holds every credential an engineer or agent ever pasted, and it needs the same protection as a vault. Better: keep real secrets on the laptop so the gateway sees stand-ins every time."
 
@@ -12,7 +14,7 @@ LiteLLM is a popular open-source gateway that sits between applications and mode
 
 - **The release:** malicious `litellm==1.107.0` builds reached PyPI, Docker Hub and GHCR on October 21. The PyPI window was roughly 11:39 to 13:23 UTC. Wiz counted about 49,000 downloads.
 - **The access:** the attacker used stolen GitHub CLI OAuth tokens belonging to three LiteLLM engineers. One token was used to override branch protection, one to approve the release, and one to delete workflow records afterward.
-- **The suspected leak path:** an internet-exposed internal LiteLLM deployment had been logging request and response bodies from coding-agent sessions. LiteLLM reports cases where GitHub CLI tokens ended up inside those bodies, and so inside the logs. This is LiteLLM's working explanation; the root-cause review is still open.
+- **The leak path (corrected December 27, 2026):** LiteLLM first suspected the logs of an internal deployment. Its [October 23 account](https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain) says an admin key left in a public repository opened a different internal service, which returned the first token. The attacker then used that token to take the other two from stored CI secrets.
 - **The payload:** files that run on every Python start and collect cloud, Kubernetes, SSH, registry and AI-provider credentials, then send them to a lookalike domain.
 
 {{PAYWALL}}
@@ -83,6 +85,7 @@ That is one sentence each and it signals you have read the 2026 incident reports
 
 ## Sources
 
+- LiteLLM, the attack chain (October 23, 2026): https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain
 - Cloud Security Alliance, research note on the LiteLLM 1.107.0 compromise (October 23, 2026): https://labs.cloudsecurityalliance.org/research/csa-research-note-litellm-1107-gateway-log-token-compromise/
 - GitGuardian, State of Secrets Sprawl 2026: https://www.gitguardian.com/state-of-secrets-sprawl-report-2026
 
