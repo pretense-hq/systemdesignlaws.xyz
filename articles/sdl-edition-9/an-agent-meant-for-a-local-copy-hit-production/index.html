@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An Agent Meant for a Local Copy Hit Production | SystemDesignLaws.xyz</title><meta name="description" content="Hex traced 69 exploit requests on its live servers to a security researcher&#x27;s AI agent (Dec 7, 2026).">
+<link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-9/an-agent-meant-for-a-local-copy-hit-production/"><meta property="og:type" content="article"><meta property="og:title" content="An Agent Meant for a Local Copy Hit Production">
+<meta property="og:description" content="Hex traced 69 exploit requests on its live servers to a security researcher&#x27;s AI agent (Dec 7, 2026)."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-9/an-agent-meant-for-a-local-copy-hit-production/">
+<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "An Agent Meant for a Local Copy Hit Production", "description": "Hex traced 69 exploit requests on its live servers to a security researcher's AI agent (Dec 7, 2026).", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-9/an-agent-meant-for-a-local-copy-hit-production/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
+.mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
+h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;color:#444;margin:0 0 6px}
+.by{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#777;text-transform:uppercase;margin:0 0 24px}
+h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
+.brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
+.cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+<body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
+<p class="kick">SDL Edition 9 &middot; 2026 news</p>
+<h1>An Agent Meant for a Local Copy Hit Production</h1>
+<p class="dek">Hex traced 69 exploit requests on its live servers to a security researcher&#x27;s AI agent (Dec 7, 2026).</p>
+<p class="by">By Jimmy Malhan &middot; Fri Jan 22, 2027 &middot; 1 min read</p>
+<p>Hex runs the package registry for Elixir and Erlang (2 programming languages). On Nov 23, 2026, exploit requests ran commands on its web servers.</p>
+<p>Its Dec 7 follow-up identifies the source: a security researcher's AI agent, preparing a proof of concept, that was meant to test a local copy of hex.pm and ran against the real one. The researcher reported the bug 51 minutes after the first exploit request, and Hex says they cooperated fully.</p>
+<p>Hex matched all 69 exploit requests to the agent server's own journal. The commands printed configuration, 1 full secret (the cookie its servers use to talk to each other) and the first characters of 3 others.</p>
+<p>They also wrote a test page to the live website, public for a few minutes.</p>
+<p>Hex found 0 logged commands that queried the database, and its evidence rules out a bulk read of user data. 1 gap stays open: the researcher opened 1 shell by hand for 76 seconds, to check that it worked by their account, and there is no record of what was typed.</p>
+<p>A read of a few records there can't be excluded, so Hex still advises every user who has yet to do so to change the password and replace the 2-factor secret.</p>
+<p>Hex's changes read like a checklist for any service: signing keys moved into a key management service, short-lived cloud credentials, a read-only filesystem, limited outbound connections and a log of every program started in its containers.</p>
+<p>The agent's conversation was not kept, so why it ran against the real site is unknown. My design learning for agent teams: let the network enforce the target.</p>
+<p>Give a test agent an allowlist (the only addresses it can reach) that holds the local copy and nothing else.</p>
+<p class="src">Sources: <a href="https://hex.pm/blog/security-incident-follow-up">Hex, Security incident follow-up, Dec 7, 2026</a></p>
+<div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+</main></body></html>

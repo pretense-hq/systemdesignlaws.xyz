@@ -36,4 +36,9 @@
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-8/myths-22-to-24-backups-humans-more-agents/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-8/1-terraform-destroy-took-the-whole-platform/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-8/shrink-the-loss-window/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-9/run-1-000-agents-split-the-brain-the-hands-and-the-log/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-9/a-durable-agent-session-in-45-minutes/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-9/myths-25-to-27-isolation-replay-context/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-9/an-agent-meant-for-a-local-copy-hit-production/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-9/size-sandboxes-for-1-000-live-agents/</loc><changefreq>weekly</changefreq></url>
 </urlset>
