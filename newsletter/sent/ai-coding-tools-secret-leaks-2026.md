@@ -30,7 +30,7 @@ Before coding agents, a secret leaked in roughly one way: someone committed it. 
 - **Commits** - more code, written faster, with lighter review.
 - **Prompts** - an agent reads `.env`, a config or shell output and sends it to a model provider.
 - **Tool configs** - MCP servers configured with long-lived tokens in plain JSON files.
-- **Logs** - gateways and observability tools that store request and response bodies (see the LiteLLM 1.107.0 compromise on October 21, 2026).
+- **Logs** - gateways and observability tools that store request and response bodies.
 
 Each path needs its own control. One pre-commit hook covers the first path.
 
@@ -84,7 +84,6 @@ When a design includes an LLM or an agent, add one box and one sentence: "Prompt
 
 - GitGuardian, State of Secrets Sprawl 2026: https://www.gitguardian.com/state-of-secrets-sprawl-report-2026
 - GitGuardian press release (March 17, 2026): https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026-pr/
-- Cloud Security Alliance, LiteLLM 1.107.0 research note: https://labs.cloudsecurityalliance.org/research/csa-research-note-litellm-1107-gateway-log-token-compromise/
 
 ---
 
