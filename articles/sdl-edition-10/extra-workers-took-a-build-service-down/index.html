@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extra Workers Took a Build Service Down | SystemDesignLaws.xyz</title><meta name="description" content="Open Build Service raised 1 queue from 4 workers to 9, and a backend server ran out of memory (Nov 5, 2026).">
+<link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-10/extra-workers-took-a-build-service-down/"><meta property="og:type" content="article"><meta property="og:title" content="Extra Workers Took a Build Service Down">
+<meta property="og:description" content="Open Build Service raised 1 queue from 4 workers to 9, and a backend server ran out of memory (Nov 5, 2026)."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-10/extra-workers-took-a-build-service-down/">
+<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Extra Workers Took a Build Service Down", "description": "Open Build Service raised 1 queue from 4 workers to 9, and a backend server ran out of memory (Nov 5, 2026).", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-10/extra-workers-took-a-build-service-down/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
+.mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
+h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;color:#444;margin:0 0 6px}
+.by{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#777;text-transform:uppercase;margin:0 0 24px}
+h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
+.brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
+.cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+<body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
+<p class="kick">SDL Edition 10 &middot; 2026 news</p>
+<h1>Extra Workers Took a Build Service Down</h1>
+<p class="dek">Open Build Service raised 1 queue from 4 workers to 9, and a backend server ran out of memory (Nov 5, 2026).</p>
+<p class="by">By Jimmy Malhan &middot; Tue Jan 26, 2027 &middot; 1 min read</p>
+<p>Open Build Service is the openSUSE project's system for building software packages. On the evening of Nov 3, 2026, a flood of hostile traffic hit 1 of its pages.</p>
+<p>Each visit could add a background job, and the queue kept growing.</p>
+<p>On Nov 5 the team raised the workers on that queue from 4 to 9 to clear it faster. The first automated alert came 12 minutes later.</p>
+<p>The extra workers had pushed a backend server until it ran out of memory. Failed database connections then piled up, and the database cut off the whole application host.</p>
+<p>The public site, build.opensuse.org, could not process requests for roughly 40 minutes. The team removed the pending low-priority jobs, returned to 4 workers, restarted the overloaded machines and cleared the database's block.</p>
+<p>The team closed the incident at 12:11 UTC, 46 minutes after the first alert.</p>
+<p>The team's own learning is worth quoting in an interview, in short: adding workers loads every machine that helps process the job, so add them gradually and watch the whole system. Its follow-ups include a limit on that low-priority job and more alerts on the queues.</p>
+<p>My design learning: the first customer complaint came at 12:50 UTC on Nov 4, and a team member flagged the growing queue at 17:21 UTC. An alert on the age of the oldest job can raise that flag sooner, with more time to ask which jobs are worth running at all.</p>
+<p class="src">Sources: <a href="https://openbuildservice.org/2026/11/05/post-mortem/">Open Build Service, Post-mortem: Outage Caused by a Backlog of Delayed Jobs, Nov 5, 2026</a></p>
+<div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+</main></body></html>

@@ -41,4 +41,9 @@
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-9/myths-25-to-27-isolation-replay-context/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-9/an-agent-meant-for-a-local-copy-hit-production/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-9/size-sandboxes-for-1-000-live-agents/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-10/queues-for-agents-free-the-worker-while-the-task-waits/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-10/a-fair-task-queue-in-45-minutes/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-10/myths-28-to-30-workers-length-spikes/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-10/extra-workers-took-a-build-service-down/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-10/time-the-backlog/</loc><changefreq>weekly</changefreq></url>
 </urlset>
