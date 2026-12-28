@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Test an Agent Before It Ships: 4 Gates | SystemDesignLaws.xyz</title><meta name="description" content="An agent can answer the same request 2 ways. Test it with real tasks, checked results, repeat runs and a small first release.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-11/test-an-agent-before-it-ships-4-gates/"><meta property="og:type" content="article"><meta property="og:title" content="Test an Agent Before It Ships: 4 Gates">
+<title>4 Gates Before an Agent Ships | SystemDesignLaws.xyz</title><meta name="description" content="An agent can answer the same request 2 ways. Test it with real tasks, checked results, repeat runs and a small first release.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-11/test-an-agent-before-it-ships-4-gates/"><meta property="og:type" content="article"><meta property="og:title" content="4 Gates Before an Agent Ships">
 <meta property="og:description" content="An agent can answer the same request 2 ways. Test it with real tasks, checked results, repeat runs and a small first release."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-11/test-an-agent-before-it-ships-4-gates/">
 <meta property="og:image" content="https://systemdesignlaws.xyz/articles/img/e11-map.png"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Test an Agent Before It Ships: 4 Gates", "description": "An agent can answer the same request 2 ways. Test it with real tasks, checked results, repeat runs and a small first release.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-11/test-an-agent-before-it-ships-4-gates/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "4 Gates Before an Agent Ships", "description": "An agent can answer the same request 2 ways. Test it with real tasks, checked results, repeat runs and a small first release.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-11/test-an-agent-before-it-ships-4-gates/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
 main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
 .mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
 .mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
@@ -30,7 +30,7 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 </style></head>
 <body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
 <p class="kick">SDL Edition 11 &middot; Lead article</p>
-<h1>Test an Agent Before It Ships: 4 Gates</h1>
+<h1>4 Gates Before an Agent Ships</h1>
 <p class="dek">An agent can answer the same request 2 ways. Test it with real tasks, checked results, repeat runs and a small first release.</p>
 <p class="by">By Jimmy Malhan &middot; <span data-d="2027-01-29">Fri Jan 29, 2027</span> &middot; 3 min read</p>
 <figure class="pic"><img src="/articles/img/e11-map.png" width="1600" height="1324" loading="lazy" alt="From a Change to Every User. New prompt, New model, New tools. An arrow marked test leads to Test bench (real failures, repeat runs). An arrow marked release leads to First: 5% (of traffic, and watch), Then all users (widen in steps). Keep the old version ready, so 1 switch brings it back."></figure>
@@ -41,7 +41,7 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <p>Write each task so that 2 experts would agree on pass or fail.</p>
 <p>Cover both sides. If every task needs a web search, the team may tune the agent into one that searches for almost everything.</p>
 <p>Add tasks where the right move is to hold back. A refund agent, for example, needs customers who qualify for a refund and customers who should hear a polite refusal.</p>
-<p>Pretense, my local proxy that swaps detected secrets for stand-ins, has a test set built this way. The Dec 3, 2026 version had 300 planted secrets and 150 look-alike files that hold none.</p>
+<p>Pretense, my local proxy that swaps detected secrets for placeholders, has a test set built this way. The Dec 3, 2026 version had 300 planted secrets and 150 look-alike files that hold none.</p>
 <p>The look-alikes matter as much as the secrets, because a tool that flags everything would score 100% on the first half. A clean score also covers only the shapes in the set, so add every new miss as a test.</p>
 <h2>Gate 2: check the result, then read the words</h2>
 <p>An agent can say "the flight is booked" while the database holds no booking. Check the database.</p>
@@ -65,5 +65,5 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <p><strong>In 1 line:</strong> "I test an agent on real failures, grade the end state, repeat each task, and release to a small share with 1 switch back."</p>
 <p class="src">Sources: <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic, Demystifying evals for AI agents, Jan 9, 2026</a></p><script>document.querySelectorAll('.roll').forEach(function(f){var b=[].slice.call(f.querySelectorAll('li button')),t;function show(i){f.classList.toggle('on',i>=0);b.forEach(function(x,k){x.setAttribute('aria-pressed',k===i)})}b.forEach(function(x,i){x.onclick=function(){clearInterval(t);show(x.getAttribute('aria-pressed')==='true'?-1:i)}});f.querySelector('.go').onclick=function(){clearInterval(t);var i=0;show(0);t=setInterval(function(){i++;if(i>=b.length){clearInterval(t);show(-1)}else show(i)},1400)}})</script>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
-<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for placeholders before an AI coding request goes out from the laptop.</p>
 </main><script>document.querySelectorAll('[data-d]').forEach(function(e){if(new Date(e.dataset.d+'T22:00:00+05:30')>new Date())e.insertAdjacentText('beforeend',' (early look, email goes out that day)')})</script></body></html>

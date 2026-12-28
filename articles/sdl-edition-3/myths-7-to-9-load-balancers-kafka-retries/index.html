@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Myths 7 to 9: Load Balancers, Kafka, Retries | SystemDesignLaws.xyz</title><meta name="description" content="3 confident answers that cost points, and the line to say in their place.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-3/myths-7-to-9-load-balancers-kafka-retries/"><meta property="og:type" content="article"><meta property="og:title" content="Myths 7 to 9: Load Balancers, Kafka, Retries">
+<title>3 Facts on Load Balancers, Kafka and Retries | SystemDesignLaws.xyz</title><meta name="description" content="3 confident answers that cost points, and the line to say in their place.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-3/myths-7-to-9-load-balancers-kafka-retries/"><meta property="og:type" content="article"><meta property="og:title" content="3 Facts on Load Balancers, Kafka and Retries">
 <meta property="og:description" content="3 confident answers that cost points, and the line to say in their place."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-3/myths-7-to-9-load-balancers-kafka-retries/">
 <meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Myths 7 to 9: Load Balancers, Kafka, Retries", "description": "3 confident answers that cost points, and the line to say in their place.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-3/myths-7-to-9-load-balancers-kafka-retries/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "3 Facts on Load Balancers, Kafka and Retries", "description": "3 confident answers that cost points, and the line to say in their place.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-3/myths-7-to-9-load-balancers-kafka-retries/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
 main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
 .mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
 .mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
@@ -30,14 +30,14 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 </style></head>
 <body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
 <p class="kick">SDL Edition 3 &middot; Myth vs fact</p>
-<h1>Myths 7 to 9: Load Balancers, Kafka, Retries</h1>
+<h1>3 Facts on Load Balancers, Kafka and Retries</h1>
 <p class="dek">3 confident answers that cost points, and the line to say in their place.</p>
 <p class="by">By Jimmy Malhan &middot; <span data-d="2027-01-01">Fri Jan 1, 2027</span> &middot; 1 min read</p>
 <p><strong>Myth 7: "A load balancer removes the single point of failure."</strong> Fact: the load balancer becomes the new one unless it runs as a redundant pair or a managed service across zones, with health checks that pull dead servers out. Say: "2 load balancers across 2 zones in front of the agent gateway, health checks every 5 seconds, and DNS that fails over."</p>
 <p><strong>Myth 8: "Kafka keeps messages in order."</strong> Fact: Kafka orders messages within 1 partition. Across partitions, order is open.</p>
 <p>Say: "I key by agent session ID, so every event for 1 session lands in 1 partition and stays in sequence."</p>
 <p><strong>Myth 9: "Retries make a system reliable."</strong> Fact: blind retries multiply load on a struggling model provider and turn a slowdown into an outage. Say: "Exponential backoff (each wait longer than the last) with jitter (a small random delay), a retry budget of about 10% of traffic, and idempotency keys (1 ID per action) so a retry does the work once."</p>
-<p><a href="https://systemdesignlaws.xyz/articles/sdl-edition-4/myths-10-to-12-rate-limits-uuids-slow-queries/">Myths 10 to 12 (rate limits, UUID keys, scaling a slow query) land in Edition 4</a> on Tue Jan 5.</p>
+<p>The next <a href="https://systemdesignlaws.xyz/articles/sdl-edition-4/myths-10-to-12-rate-limits-uuids-slow-queries/">3 facts</a> land in Edition 4 on Tue Jan 5.</p>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
-<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for placeholders before an AI coding request goes out from the laptop.</p>
 </main><script>document.querySelectorAll('[data-d]').forEach(function(e){if(new Date(e.dataset.d+'T22:00:00+05:30')>new Date())e.insertAdjacentText('beforeend',' (early look, email goes out that day)')})</script></body></html>

@@ -50,6 +50,11 @@ class EditionArticles(unittest.TestCase):
             t = p.read_text()
             self.assertEqual((t.count('href="/favicon.svg"'), t.count('rel="apple-touch-icon"')), (1, 1), p)
 
+    def test_plain_words(self):
+        for p in PAGES + [ROOT / "index.html", ROOT / "articles" / "index.html"]:
+            t = re.sub(r"<(style|script)\b.*?</\1>", "", p.read_text(), flags=re.S).lower()
+            self.assertNotRegex(t, r"stand-in|harmless|useless|stateless|cookieless|leaked ai key", p)
+
     def test_zero_em_dashes_and_banned_claims(self):
         for p in PAGES:
             t = p.read_text()
