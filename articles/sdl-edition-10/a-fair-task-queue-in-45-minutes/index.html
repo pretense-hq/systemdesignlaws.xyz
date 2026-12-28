@@ -32,7 +32,7 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <p class="kick">SDL Edition 10 &middot; Practice interview</p>
 <h1>A Fair Task Queue in 45 Minutes</h1>
 <p class="dek">1 queue per customer, a turn-taking scheduler and a limit at the door kept 1 big import from delaying everyone.</p>
-<p class="by">By Jimmy Malhan &middot; Tue Jan 26, 2027 &middot; 2 min read</p>
+<p class="by">By Jimmy Malhan &middot; <span data-d="2027-01-26">Tue Jan 26, 2027</span> &middot; 2 min read</p>
 <p>This is a practice example, and the candidate is made up. The prompt: 500 customers share 1 fleet of agent workers.</p>
 <p>1 customer uploads 100,000 documents. Everyone else must see their tasks start within 1 minute.</p>
 <p>The candidate opened with the trap: in 1 shared line, a customer with 1 task waits behind all 100,000. So each customer gets a queue, and the scheduler takes turns: 1 task from each customer that has work, then around again.</p>
@@ -49,4 +49,4 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <figure class="pic"><img src="/articles/img/e10-compare.png" width="1600" height="1388" loading="lazy" alt="1 Line or Fair Turns. 1 shared line: 1 customer adds 100,000 tasks; A small customer adds 1; It waits behind all of them. Result: The biggest upload wins. 1 queue each: 1 customer adds 100,000 tasks; A small customer adds 1; The scheduler takes turns. Result: The small task starts soon."></figure>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
 <p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
-</main></body></html>
+</main><script>document.querySelectorAll('[data-d]').forEach(function(e){if(new Date(e.dataset.d+'T22:00:00+05:30')>new Date())e.insertAdjacentText('beforeend',' (early look, email goes out that day)')})</script></body></html>

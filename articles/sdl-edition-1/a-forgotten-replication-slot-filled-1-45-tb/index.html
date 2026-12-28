@@ -32,11 +32,11 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <p class="kick">SDL Edition 1 &middot; 2026 news</p>
 <h1>A Forgotten Replication Slot Filled 1.45 TB</h1>
 <p class="dek">1 slot left by a deleted migration task held 1,450 GB of WAL and stopped Postgres for 42 minutes.</p>
-<p class="by">By Jimmy Malhan &middot; Fri Dec 25, 2026 &middot; 1 min read</p>
+<p class="by">By Jimmy Malhan &middot; <span data-d="2026-12-25">Fri Dec 25, 2026</span> &middot; 1 min read</p>
 <p>On Oct 16, 2026, Hams.tech published a postmortem: a logical replication slot left behind by a deleted AWS DMS migration task kept holding WAL. Over 3 weeks it retained about 1,450 GB on a 2 TB volume.</p>
 <p>Free space hit 0, Postgres stopped accepting connections, and production was down for 42 minutes.</p>
 <p>The design learning ties straight to the lead: a replication consumer that stops reading makes the leader keep every log byte for it. Their fixes: alert when a slot sits inactive for 30+ minutes and holds 50+ GB, cap retained WAL with max_slot_wal_keep_size (they chose 150 GB), and drop slots in the same teardown step that destroys the migration tool.</p>
 <p class="src">Sources: <a href="https://www.hams.tech/blog/incident-postmortem-postgresql-replication-slot-wal-exhaustion.html">Hams.tech postmortem, Oct 16, 2026</a></p>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
 <p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
-</main></body></html>
+</main><script>document.querySelectorAll('[data-d]').forEach(function(e){if(new Date(e.dataset.d+'T22:00:00+05:30')>new Date())e.insertAdjacentText('beforeend',' (early look, email goes out that day)')})</script></body></html>

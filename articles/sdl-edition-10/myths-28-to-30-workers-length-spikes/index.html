@@ -32,14 +32,14 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <p class="kick">SDL Edition 10 &middot; Myth vs fact</p>
 <h1>Myths 28 to 30: Workers, Length, Spikes</h1>
 <p class="dek">More workers, a short queue and a big buffer, each with the stronger line to say.</p>
-<p class="by">By Jimmy Malhan &middot; Tue Jan 26, 2027 &middot; 1 min read</p>
-<p><strong>Myth 28: "More workers clear a backlog faster."</strong> Fact: Edition 8 covered the provider's limit, and your own machines have limits too. More workers help until the next one, such as a database or memory.</p>
-<p>Past that point they add load without adding speed, as the story below shows. Say: "I find the narrowest step first, then add workers a few at a time while I watch it."</p>
+<p class="by">By Jimmy Malhan &middot; <span data-d="2027-01-26">Tue Jan 26, 2027</span> &middot; 1 min read</p>
+<p><strong>Myth 28: "More workers clear a backlog faster."</strong> Fact: Edition 7 covered the provider's limit, and your own machines have limits too. More workers help until the next one, such as a database or memory.</p>
+<p>Past that point they add load without adding speed, as <a href="https://systemdesignlaws.xyz/articles/sdl-edition-10/extra-workers-took-a-build-service-down/">this build service story</a> shows. Say: "I find the narrowest step first, then add workers a few at a time while I watch it."</p>
 <p><strong>Myth 29: "A short queue is a healthy queue."</strong> Fact: 10 tasks that have each waited 1 hour are worse than 10,000 that clear in 1 minute. Say: "I alert on the age of the oldest task, and I use the length to plan capacity."</p>
 <p><strong>Myth 30: "A queue absorbs any spike."</strong> Fact: a queue moves work to later. When tasks arrive faster than they finish for long enough, the wait keeps growing.</p>
 <p>Say: "I set a limit on the queue, merge duplicate tasks, and turn away low-priority work early with a clear answer."</p>
-<p>Myths 31 to 33 land in Edition 11 on Fri Jan 29.</p>
+<p><a href="https://systemdesignlaws.xyz/articles/sdl-edition-11/myths-31-to-33-1-pass-ai-judges-prompt-edits/">Myths 31 to 33 land in Edition 11</a> on Fri Jan 29.</p>
 <p class="src">Sources: <a href="https://openbuildservice.org/2026/11/05/post-mortem/">Open Build Service, Post-mortem: Outage Caused by a Backlog of Delayed Jobs, Nov 5, 2026</a></p>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
 <p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
-</main></body></html>
+</main><script>document.querySelectorAll('[data-d]').forEach(function(e){if(new Date(e.dataset.d+'T22:00:00+05:30')>new Date())e.insertAdjacentText('beforeend',' (early look, email goes out that day)')})</script></body></html>

@@ -32,7 +32,7 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <p class="kick">SDL Edition 11 &middot; Practice interview</p>
 <h1>A Release Gate for a Refund Agent in 45 Minutes</h1>
 <p class="dek">A fake payment system, 2 kinds of failure and a stop rule written in advance decided whether version 2 could ship.</p>
-<p class="by">By Jimmy Malhan &middot; Fri Jan 29, 2027 &middot; 2 min read</p>
+<p class="by">By Jimmy Malhan &middot; <span data-d="2027-01-29">Fri Jan 29, 2027</span> &middot; 2 min read</p>
 <p>This is a practice example, and the candidate is made up. The prompt: a support agent issues refunds up to $100.</p>
 <p>The team wants to change its prompt every week. Design the check that decides if a new version may ship.</p>
 <p>The candidate first asked what a bad release costs, and split failures in 2. A refund to the wrong person, for the wrong amount or with no valid reason is a hard failure.</p>
@@ -48,4 +48,4 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <p>The whole design in 1 sentence: "Tests decide if a new version may start, the limits decide how bad a miss can be, and the stop rule decides when the old version returns."</p>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
 <p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
-</main></body></html>
+</main><script>document.querySelectorAll('[data-d]').forEach(function(e){if(new Date(e.dataset.d+'T22:00:00+05:30')>new Date())e.insertAdjacentText('beforeend',' (early look, email goes out that day)')})</script></body></html>

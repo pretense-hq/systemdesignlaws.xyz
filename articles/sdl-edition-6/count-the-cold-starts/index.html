@@ -32,7 +32,7 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <p class="kick">SDL Edition 6 &middot; 5-minute drill</p>
 <h1>Count the Cold Starts</h1>
 <p class="dek">Compare mod N and a ring when 10 model servers become 11.</p>
-<p class="by">By Jimmy Malhan &middot; Tue Jan 12, 2027 &middot; 1 min read</p>
+<p class="by">By Jimmy Malhan &middot; <span data-d="2027-01-12">Tue Jan 12, 2027</span> &middot; 1 min read</p>
 <p>10,000 live sessions run on 10 model servers, and each session carries 50,000 tokens of history. Traffic grows, and the team adds server 11.</p>
 <p>#1 Mod N: a session stays only when hash mod 10 equals hash mod 11, about 10 in 110, so about 9,090 sessions move.</p>
 <p>#2 Ring: the new server takes about 1 in 11, so about 910 move.</p>
@@ -41,4 +41,4 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <figure class="pic"><img src="/articles/img/e6-drill.png" width="1600" height="1102" loading="lazy" alt="Add 1 Server to 10. Sessions that move, out of 10,000. Simple hashing (mod N): about 9,090, Hash ring (servers on a circle): about 910. Every moved session starts cold and reads its history again."></figure>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
 <p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
-</main></body></html>
+</main><script>document.querySelectorAll('[data-d]').forEach(function(e){if(new Date(e.dataset.d+'T22:00:00+05:30')>new Date())e.insertAdjacentText('beforeend',' (early look, email goes out that day)')})</script></body></html>

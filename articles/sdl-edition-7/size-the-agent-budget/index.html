@@ -32,7 +32,7 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <p class="kick">SDL Edition 7 &middot; 5-minute drill</p>
 <h1>Size the Agent Budget</h1>
 <p class="dek">Split 1 per-minute token limit across 20 agents, with and without the cache.</p>
-<p class="by">By Jimmy Malhan &middot; Fri Jan 15, 2027 &middot; 1 min read</p>
+<p class="by">By Jimmy Malhan &middot; <span data-d="2027-01-15">Fri Jan 15, 2027</span> &middot; 1 min read</p>
 <p>A fleet of 20 agents shares a limit of 2,000,000 input tokens a minute. Each call sends 40,000 input tokens.</p>
 <p>#1 With 0 cache: 2,000,000 / 40,000 = 50 calls a minute for the fleet, or 2.5 per agent.</p>
 <p>#2 With 80% of each prompt cached, only 8,000 tokens count: 2,000,000 / 8,000 = 250 calls a minute, or 12.5 per agent.</p>
@@ -41,4 +41,4 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <figure class="pic"><img src="/articles/img/e7-drill.png" width="1600" height="1038" loading="lazy" alt="Caching Stretches the Limit. Fleet calls a minute, same token limit. 0% of each prompt cached: 50, 80% of each prompt cached: 250. Each of 20 agents goes from 2.5 calls a minute to 12.5."></figure>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
 <p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
-</main></body></html>
+</main><script>document.querySelectorAll('[data-d]').forEach(function(e){if(new Date(e.dataset.d+'T22:00:00+05:30')>new Date())e.insertAdjacentText('beforeend',' (early look, email goes out that day)')})</script></body></html>
