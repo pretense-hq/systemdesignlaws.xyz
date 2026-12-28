@@ -52,5 +52,31 @@ class SearchSetup(unittest.TestCase):
         self.assertNotIn("in-45-minutes", t)
 
 
+class StandardsAudit(unittest.TestCase):
+    """Fixes from the Dec 28 audit stay in place."""
+
+    def test_pages_have_skip_link_footer_and_rem_text(self):
+        for u in LOCS:
+            t = page(u)
+            self.assertIn('class="skip"', t, u)
+            self.assertIn("Content-Security-Policy", t, u)
+            self.assertNotRegex(" ".join(re.findall(r"<style>.*?</style>", t, re.S)), r"font-size:[\d.]+px", u)
+            if u != ORIGIN:
+                self.assertIn('class="ft"', t, u)
+            self.assertLessEqual(len(html.unescape(re.search(r"<title>([^<]+)", t)[1])), 70, u)
+
+    def test_every_small_picture_exists(self):
+        for u in LOCS:
+            for x in re.findall(r"/(articles/img/[\w.-]+)", page(u)):
+                self.assertTrue((ROOT / x).exists(), x)
+
+    def test_root_files(self):
+        self.assertIn("Contact: mailto:", (ROOT / ".well-known" / "security.txt").read_text())
+        self.assertIn("noindex", (ROOT / "404.html").read_text())
+        for f in (".nojekyll", "favicon.ico"):
+            self.assertTrue((ROOT / f).exists(), f)
+        self.assertEqual((ROOT / "sitemap.xml").read_text().count("<lastmod>"), len(LOCS))
+
+
 if __name__ == "__main__":
     unittest.main()
