@@ -1,0 +1,60 @@
+# System Design Laws
+
+> System Design Laws is a free newsletter on AI systems in production. Each edition draws 1 real system and shows its numbers.
+
+Written by Jimmy Malhan. Jimmy also builds Pretense, a local guard for AI coding tools, and articles that mention it say so.
+
+## Main pages
+
+- [Home](https://systemdesignlaws.xyz/): What the newsletter covers and where to subscribe.
+- [All articles](https://systemdesignlaws.xyz/articles/): Every article, grouped by edition.
+- [Newsletter](https://newsletter.systemdesignlaws.xyz/): Free signup, on Substack.
+
+## Articles
+
+- [Replication Lag: Where a Write Goes First](https://systemdesignlaws.xyz/articles/sdl-edition-1/replication-lag-where-your-write-went/): A follower can trail the leader by a second, and 4 read rules close that window.
+- [A Forgotten Replication Slot Filled 1.45 TB](https://systemdesignlaws.xyz/articles/sdl-edition-1/a-forgotten-replication-slot-filled-1-45-tb/): 1 slot left by a deleted migration task held 1,450 GB of WAL and stopped Postgres for 42 minutes.
+- [Quick Math for a Paused Replica](https://systemdesignlaws.xyz/articles/sdl-edition-1/napkin-math-for-a-stuck-replica/): Work out when a stuck slot fills the disk, and where the alert fires.
+- [Replace an AI Key With Zero Downtime](https://systemdesignlaws.xyz/articles/sdl-edition-2/rotate-a-leaked-key-with-zero-downtime/): 2 valid keys, agents that reload and a clear rule for the old key keep agents running.
+- [A Credential Rotation Dropped Migration Writes](https://systemdesignlaws.xyz/articles/sdl-edition-2/a-credential-rotation-dropped-migration-writes/): LootLocker traced dropped migration writes to 1 credential rotation on a temporary process.
+- [Pick the Safe Time to Retire a Key](https://systemdesignlaws.xyz/articles/sdl-edition-2/time-the-safe-revoke/): Work out the earliest safe moment to revoke an old key.
+- [Build a Sandbox for Each Agent](https://systemdesignlaws.xyz/articles/sdl-edition-3/design-an-agent-sandbox/): Size the fleet, pick the wall and keep every secret outside the box.
+- [3 Facts on Load Balancers, Kafka and Retries](https://systemdesignlaws.xyz/articles/sdl-edition-3/myths-7-to-9-load-balancers-kafka-retries/): 3 confident answers that cost points, and the line to say in their place.
+- [A Credential Outlived Its Owner's Access](https://systemdesignlaws.xyz/articles/sdl-edition-3/a-credential-outlived-its-owners-access/): Native Instruments traced a data copy to 1 credential left active after offboarding.
+- [Size 10,000 Agents by Hand](https://systemdesignlaws.xyz/articles/sdl-edition-3/size-10-000-agents-on-a-napkin/): 4 numbers in 60 seconds: working sandboxes, hosts, snapshot store and pause time.
+- [Let 1 Gateway Hold the AI Keys](https://systemdesignlaws.xyz/articles/sdl-edition-4/the-llm-gateway-holds-the-keys/): 1 front door for every model, and each app gets a key with its own budget.
+- [Keep Tool Results in the Sandbox](https://systemdesignlaws.xyz/articles/sdl-edition-4/programmatic-tool-calling-results-stay-in-the-sandbox/): The model writes 1 script, and only the final output reaches its context.
+- [3 Facts on Rate Limits, UUIDs and Slow Queries](https://systemdesignlaws.xyz/articles/sdl-edition-4/myths-10-to-12-rate-limits-uuids-slow-queries/): Fixed windows, random keys and more servers, and what to say in their place.
+- [1 Signing Secret Opened 721 Accounts](https://systemdesignlaws.xyz/articles/sdl-edition-4/1-signing-secret-opened-721-accounts/): Mem0's postmortem on forged sign-ins and the fixes made the next day.
+- [Count Who Holds the Keys](https://systemdesignlaws.xyz/articles/sdl-edition-4/count-the-keyholders/): 36 key copies and 12 redeploys become 3 keys and 1 update.
+- [4 Checks Before an Agent Cleans Up](https://systemdesignlaws.xyz/articles/sdl-edition-5/fail-small-guard-rails-for-cleanup-jobs/): An AI agent that cleans up can reach everything its list names, so the limits belong in the code around it.
+- [3 Facts on Autoscaling, Replicas and Success Math](https://systemdesignlaws.xyz/articles/sdl-edition-5/myths-13-to-15-autoscaling-replicas-availability-math/): Model server scaling, replicas and 10-step agents, each with the stronger line to say.
+- [1 Empty Flag Withdrew 1,100 Prefixes](https://systemdesignlaws.xyz/articles/sdl-edition-5/1-empty-flag-withdrew-1-100-prefixes/): Cloudflare traced an outage to a cleanup task that read every address range as pending deletion (Cloudflare, Feb 20, 2026).
+- [Cap a Cleanup Agent at 5%](https://systemdesignlaws.xyz/articles/sdl-edition-5/set-the-breaker/): Pick the cap that stops a runaway cleanup at 5% of the fleet.
+- [Send Each Agent Back to Its Server](https://systemdesignlaws.xyz/articles/sdl-edition-6/keep-the-cache-warm-route-every-agent-session/): A model server remembers the prompt it has already read, so the router should send each session back to the same server.
+- [3 Facts on Hot Prompts, Cache Lifetimes and Prompt Order](https://systemdesignlaws.xyz/articles/sdl-edition-6/myths-16-to-18-hot-prompts-cache-lifetimes-prompt-order/): Popular prompts, cache lifetimes and the first line of a prompt, each with the stronger line to say.
+- [A Smarter Router Reached 4x on Coding Work](https://systemdesignlaws.xyz/articles/sdl-edition-6/a-smarter-router-reached-4x-on-coding-work/): Researchers priced memory and compute on every server, and coding agents got far more output from the same GPUs (arXiv, Nov 25, 2026).
+- [Count the Cold Starts](https://systemdesignlaws.xyz/articles/sdl-edition-6/count-the-cold-starts/): Compare mod N and a ring when 10 model servers become 11.
+- [Give Each Agent Its Own Budget](https://systemdesignlaws.xyz/articles/sdl-edition-7/rate-limiting-at-scale-budget-every-agent/): 20 AI agents share 1 provider limit, so 1 runaway loop spends the whole budget unless each agent holds its own.
+- [3 Facts on Agent Rules, Retries and Keys](https://systemdesignlaws.xyz/articles/sdl-edition-7/myths-19-to-21-agent-rules-retries-keys/): Prompt rules, instant retries and 1 shared key, each with the stronger line to say.
+- [1 Found Token Deleted a Production Volume](https://systemdesignlaws.xyz/articles/sdl-edition-7/1-found-token-deleted-a-production-volume/): Railway traced a production deletion to an AI agent that used an account-wide token it found on disk (Railway, Apr 29, 2026).
+- [Size the Agent Budget](https://systemdesignlaws.xyz/articles/sdl-edition-7/size-the-agent-budget/): Split 1 per-minute token limit across 20 agents, with and without the cache.
+- [6 Learnings for Running AI Agents in Production](https://systemdesignlaws.xyz/articles/sdl-edition-8/6-learnings-for-running-ai-agents-in-production/): Building a proxy that sits between coding agents and models taught 6 rules that hold at any scale.
+- [3 Facts on Backups, Humans and More Agents](https://systemdesignlaws.xyz/articles/sdl-edition-8/myths-22-to-24-backups-humans-more-agents/): Backups, human review and fleet size, each with the stronger line to say.
+- [1 Terraform Destroy Took the Whole Platform](https://systemdesignlaws.xyz/articles/sdl-edition-8/1-terraform-destroy-took-the-whole-platform/): DataTalks.Club's founder published the timeline of an agent-run terraform destroy and the fixes that followed (Mar 6, 2026).
+- [Close the Backup Gap](https://systemdesignlaws.xyz/articles/sdl-edition-8/shrink-the-loss-window/): Compare daily snapshots with 15-minute snapshots for the most data 1 recovery can lose.
+- [Run 1,000 Agents in 3 Parts](https://systemdesignlaws.xyz/articles/sdl-edition-9/run-1-000-agents-split-the-brain-the-hands-and-the-log/): Keep the agent loop, the sandbox and the session apart, so each one can fail and return on its own.
+- [3 Facts on Isolation, Replay and Context](https://systemdesignlaws.xyz/articles/sdl-edition-9/myths-25-to-27-isolation-replay-context/): A strong wall, a clean replay and a big context window, each with the stronger line to say.
+- [An Agent Meant for a Local Copy Hit Production](https://systemdesignlaws.xyz/articles/sdl-edition-9/an-agent-meant-for-a-local-copy-hit-production/): Hex traced 69 exploit requests on its live servers to a security researcher's AI agent (Dec 7, 2026).
+- [Size Sandboxes for 1,000 Live Agents](https://systemdesignlaws.xyz/articles/sdl-edition-9/size-sandboxes-for-1-000-live-agents/): Little's law turns 1,000 containers into 150 with 3 multiplications.
+- [Free the Worker While a Task Waits](https://systemdesignlaws.xyz/articles/sdl-edition-10/queues-for-agents-free-the-worker-while-the-task-waits/): An agent spends much of its life waiting. Park the wait outside the worker, and let a gate decide who goes next.
+- [3 Facts on Workers, Length and Spikes](https://systemdesignlaws.xyz/articles/sdl-edition-10/myths-28-to-30-workers-length-spikes/): More workers, a short queue and a big buffer, each with the stronger line to say.
+- [Extra Workers Took a Build Service Down](https://systemdesignlaws.xyz/articles/sdl-edition-10/extra-workers-took-a-build-service-down/): Open Build Service raised 1 queue from 4 workers to 9, and a backend server ran out of memory (Nov 5, 2026).
+- [Time the Backlog](https://systemdesignlaws.xyz/articles/sdl-edition-10/time-the-backlog/): Doubling the workers looks like 55 minutes. The provider's cap makes it 120.
+- [4 Gates Before an Agent Ships](https://systemdesignlaws.xyz/articles/sdl-edition-11/test-an-agent-before-it-ships-4-gates/): An agent can answer the same request 2 ways. Test it with real tasks, checked results, repeat runs and a small first release.
+- [3 Facts on 1 Pass, AI Judges and Prompt Edits](https://systemdesignlaws.xyz/articles/sdl-edition-11/myths-31-to-33-1-pass-ai-judges-prompt-edits/): 1 good run, a model that grades models and a small wording change, each with the stronger line to say.
+- [3 Changes Made a Coding Agent Feel Worse](https://systemdesignlaws.xyz/articles/sdl-edition-11/3-changes-made-a-coding-agent-feel-worse/): Anthropic traced a month of Claude Code complaints to 3 separate changes: 1 known tradeoff and 2 that had passed its tests (Apr 23, 2026).
+- [Spot a 3-Point Drop](https://systemdesignlaws.xyz/articles/sdl-edition-11/spot-a-3-point-drop/): 100 test runs can miss a 3-point drop. Here is how many it takes.
+- [3 Facts on Hot Keys, TTLs and 2-Phase Commit](https://systemdesignlaws.xyz/articles/sdl-edition-6/myths-16-to-18-hot-keys-ttls-2-phase-commit/): Hot keys on a ring, TTL freshness and 2-phase commit, each with the stronger line to say.
+- [1 Deleted Line Leaked Every IPv6 Route](https://systemdesignlaws.xyz/articles/sdl-edition-6/1-deleted-line-leaked-every-ipv6-route/): Cloudflare traced a 25-minute route leak to an export rule that matched more after an edit (Cloudflare, Jan 22, 2026).
+- [Count the Moved Keys](https://systemdesignlaws.xyz/articles/sdl-edition-6/count-the-moved-keys/): Compare modulo hashing and a ring when 10 cache servers become 11.

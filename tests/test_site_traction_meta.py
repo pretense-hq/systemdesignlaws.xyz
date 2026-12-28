@@ -25,8 +25,7 @@ class SiteMeta(unittest.TestCase):
     def test_json_ld_parses(self):
         m = re.search(r'<script type="application/ld\+json">(.*?)</script>', HTML, re.S)
         self.assertIsNotNone(m)
-        data = json.loads(m.group(1))
-        self.assertEqual(data["@type"], "WebSite")
+        data = next(n for n in json.loads(m.group(1))["@graph"] if n["@type"] == "WebSite")
         self.assertEqual(data["url"], "https://systemdesignlaws.xyz/")
 
     def test_every_newsletter_link_is_tagged(self):
