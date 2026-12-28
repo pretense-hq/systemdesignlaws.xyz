@@ -19,14 +19,15 @@
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-4/1-signing-secret-opened-721-accounts/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-4/count-the-keyholders/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-5/fail-small-guard-rails-for-cleanup-jobs/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-5/a-job-scheduler-in-45-minutes/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-5/design-a-cleanup-agent-in-45-minutes/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-5/myths-13-to-15-autoscaling-replicas-availability-math/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-5/1-empty-flag-withdrew-1-100-prefixes/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-5/set-the-breaker/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/a-distributed-cache-in-45-minutes/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/myths-16-to-18-hot-keys-ttls-2-phase-commit/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/1-deleted-line-leaked-every-ipv6-route/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/count-the-moved-keys/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/keep-the-cache-warm-route-every-agent-session/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/design-a-model-serving-tier-in-45-minutes/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/myths-16-to-18-hot-prompts-cache-lifetimes-prompt-order/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/a-smarter-router-reached-4x-on-coding-work/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/count-the-cold-starts/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-7/rate-limiting-at-scale-budget-every-agent/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-7/myths-19-to-21-agent-rules-retries-keys/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-7/1-found-token-deleted-a-production-volume/</loc><changefreq>weekly</changefreq></url>
@@ -51,4 +52,9 @@
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-11/myths-31-to-33-1-pass-ai-judges-prompt-edits/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-11/3-changes-made-a-coding-agent-feel-worse/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-11/spot-a-3-point-drop/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-5/a-job-scheduler-in-45-minutes/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/a-distributed-cache-in-45-minutes/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/myths-16-to-18-hot-keys-ttls-2-phase-commit/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/1-deleted-line-leaked-every-ipv6-route/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://systemdesignlaws.xyz/articles/sdl-edition-6/count-the-moved-keys/</loc><changefreq>weekly</changefreq></url>
 </urlset>

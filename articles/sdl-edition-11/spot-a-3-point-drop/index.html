@@ -3,7 +3,7 @@
 <title>Spot a 3-Point Drop | SystemDesignLaws.xyz</title><meta name="description" content="100 test runs can miss a 3-point drop. Here is how many it takes.">
 <link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-11/spot-a-3-point-drop/"><meta property="og:type" content="article"><meta property="og:title" content="Spot a 3-Point Drop">
 <meta property="og:description" content="100 test runs can miss a 3-point drop. Here is how many it takes."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-11/spot-a-3-point-drop/">
-<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://systemdesignlaws.xyz/articles/img/e11-drill.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Spot a 3-Point Drop", "description": "100 test runs can miss a 3-point drop. Here is how many it takes.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-11/spot-a-3-point-drop/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
 main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
 .mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
@@ -13,7 +13,12 @@ h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;colo
 h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
 .brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
 .cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
-.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}.pic{margin:24px 0}.pic img{width:100%;height:auto;border-radius:10px;border:1px solid #e3dccf}
+.roll{margin:24px 0;background:#fbf8f2;border:1px solid #e3dccf;border-radius:12px;padding:18px;font:16px/1.4 Helvetica,Arial,sans-serif}.roll figcaption{font-weight:700;font-size:19px;margin-bottom:12px}
+.roll ol{list-style:none;margin:0;padding:0}.roll li{margin:0 0 8px}.roll li button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;background:#fff;border:2px solid var(--c);border-radius:12px;cursor:pointer;transition:opacity .25s,transform .25s}
+.roll li button:focus-visible,.roll .go:focus-visible{outline:3px solid #141414;outline-offset:2px}.roll .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center}
+.roll.on li button{opacity:.4}.roll.on li button[aria-pressed=true]{opacity:1;transform:scale(1.02)}.roll b{display:block}.roll .go{font:700 15px Helvetica,Arial,sans-serif;background:#141414;color:#fff;border:0;border-radius:8px;padding:11px 18px;cursor:pointer;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.roll li button{transition:none}}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
 <body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
 <p class="kick">SDL Edition 11 &middot; 5-minute drill</p>
 <h1>Spot a 3-Point Drop</h1>
@@ -31,6 +36,7 @@ h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:
 <p>#2 Runs per version: 2 x 0.9 x 0.1 / (0.015 x 0.015) = 800.</p>
 <p>#3 Treat 800 as the floor: at that size, a true 3-point drop crosses the 2x line only about half the time. Doubling the runs to 1,600 per version lifts that to a little under 8 in 10.</p>
 <p>Say it in 1 sentence: "100 runs catch a big break, and a 3-point drop needs at least 800 per version, so I use a small set on every change and a large set before a release."</p>
+<figure class="pic"><img src="/articles/img/e11-drill.png" width="1600" height="1302" loading="lazy" alt="Noise Can Hide a 3-Point Drop. Points. Noise = typical luck in the gap between 2 versions. The drop: 3.0, Noise, 100 runs: about 4.2, Noise, 800 runs: 1.5. At 100 runs per version, luck can hide the drop. Treat 800 as the floor."></figure>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
 <p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
 </main></body></html>

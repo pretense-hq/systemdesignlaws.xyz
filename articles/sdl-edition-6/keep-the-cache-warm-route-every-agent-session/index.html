@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keep the Cache Warm: Route Every Agent Session | SystemDesignLaws.xyz</title><meta name="description" content="A model server remembers the prompt it has already read, so the router should send each session back to the same server.">
+<link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-6/keep-the-cache-warm-route-every-agent-session/"><meta property="og:type" content="article"><meta property="og:title" content="Keep the Cache Warm: Route Every Agent Session">
+<meta property="og:description" content="A model server remembers the prompt it has already read, so the router should send each session back to the same server."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-6/keep-the-cache-warm-route-every-agent-session/">
+<meta property="og:image" content="https://systemdesignlaws.xyz/articles/img/e6-map.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Keep the Cache Warm: Route Every Agent Session", "description": "A model server remembers the prompt it has already read, so the router should send each session back to the same server.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-6/keep-the-cache-warm-route-every-agent-session/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
+.mast a{color:#141414;text-decoration:none}.kick{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#0b6e4f;text-transform:uppercase;margin:26px 0 4px}
+h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;color:#444;margin:0 0 6px}
+.by{font:600 12px Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#777;text-transform:uppercase;margin:0 0 24px}
+h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
+.brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
+.cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}.pic{margin:24px 0}.pic img{width:100%;height:auto;border-radius:10px;border:1px solid #e3dccf}
+.roll{margin:24px 0;background:#fbf8f2;border:1px solid #e3dccf;border-radius:12px;padding:18px;font:16px/1.4 Helvetica,Arial,sans-serif}.roll figcaption{font-weight:700;font-size:19px;margin-bottom:12px}
+.roll ol{list-style:none;margin:0;padding:0}.roll li{margin:0 0 8px}.roll li button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;background:#fff;border:2px solid var(--c);border-radius:12px;cursor:pointer;transition:opacity .25s,transform .25s}
+.roll li button:focus-visible,.roll .go:focus-visible{outline:3px solid #141414;outline-offset:2px}.roll .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center}
+.roll.on li button{opacity:.4}.roll.on li button[aria-pressed=true]{opacity:1;transform:scale(1.02)}.roll b{display:block}.roll .go{font:700 15px Helvetica,Arial,sans-serif;background:#141414;color:#fff;border:0;border-radius:8px;padding:11px 18px;cursor:pointer;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.roll li button{transition:none}}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+<body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
+<p class="kick">SDL Edition 6 &middot; Lead article</p>
+<h1>Keep the Cache Warm: Route Every Agent Session</h1>
+<p class="dek">A model server remembers the prompt it has already read, so the router should send each session back to the same server.</p>
+<p class="by">By Jimmy Malhan &middot; Tue Jan 12, 2027 &middot; 3 min read</p>
+<figure class="pic"><img src="/articles/img/e6-map.png" width="1600" height="1526" loading="lazy" alt="Send Each Agent Back to Its Server. Agent A, Agent B, Agent C. An arrow marked next turn leads to Router (hash ring + load cap). An arrow marked same server leads to Server 1 (remembers A), Server 2 (remembers B), Server 3 (remembers C). A server that remembers the start of the prompt skips that work."></figure>
+<div class="brief"><h2 style="margin-top:0">Idea in Brief</h2><p><strong>The Problem.</strong> An agent sends its whole history on every turn. When the next turn lands on a different model server, that server reads the full history again.</p><p><strong>Why It Happens.</strong> A plain load balancer spreads calls evenly and has no idea which server already holds which session.</p><p><strong>The Solution.</strong> Route by session on a hash ring, cap the load per server, and keep the start of every prompt identical.</p></div>
+<h2>What the server remembers</h2>
+<p>A model server can keep its work on the start of a prompt in memory. This is the prefix cache (saved work on text it has already read).</p>
+<p>The next call reuses it only when the start of the prompt is the same.</p>
+<p>Hosted APIs work this way too. Anthropic's docs say a cache hit needs a 100% identical prompt segment, and a cached token costs a tenth of the normal input price or less, depending on the model (read Dec 28, 2026).</p>
+<h2>Even spreading wastes the memory</h2>
+<p>Naina Chaturvedi built a small model server from scratch, ran 4 copies and compared routing rules (Nov 9, 2026). With round robin (each call goes to the next server in line), 60.1% of prompt tokens came from the cache.</p>
+<p>With consistent hashing on the start of the prompt it was 84.4%, and the average wait for the first word fell from 51.6 ms to 25.4 ms. The design below hashes the session ID, which this test did not measure.</p>
+<p>The same test shows the catch. Under hashing, the busiest server carried 2x the average load, because 2 popular system prompts landed on 1 server.</p>
+<p>A router that watched both cache and load kept 82.2% cached and brought the peak down to 1.25x.</p>
+<p>Read it as 1 small test by 1 author. The direction matters more than the milliseconds.</p>
+<figure class="pic"><img src="/articles/img/e6-compare.png" width="1600" height="1430" loading="lazy" alt="1 Small Test, 2 Routing Rules. Next server in line: 60.1% of prompt tokens cached; 51.6 ms to the first word; Turns land on any server. Result: More work is repeated. Hash the prompt start: 84.4% of prompt tokens cached; 25.4 ms to the first word; Busiest server: 2x the average load. Result: Faster, and it needs a load cap. 4 server copies (Naina Chaturvedi, Nov 9, 2026)."></figure>
+<h2>The ring, step by step</h2>
+<p>#1 Place every server on a circle of numbers by hashing its name.</p>
+<p>#2 Hash the session ID onto the same circle.</p>
+<p>#3 Walk clockwise; the first server found owns the session.</p>
+<p>#4 A new server takes over only the stretch next to it, about 1/N of the sessions (N is the number of servers).</p>
+<p>The simple alternative is hash(session) mod N: turn the session ID into a number, divide by the number of servers and use the remainder. It reshuffles almost everything.</p>
+<p>Going from 10 to 11 servers moves about 91% of sessions with mod N and about 9% with the ring.</p>
+<figure class="roll" id="steps"><figcaption>The Hash Ring in 4 Steps</figcaption><ol><li style="--c:#0b7a57"><button type="button" aria-pressed="false"><span class="n">1</span><span><b>Place the servers</b>Hash each name onto a circle of numbers.</span></button></li><li style="--c:#2f6fde"><button type="button" aria-pressed="false"><span class="n">2</span><span><b>Place the session</b>Hash the session ID onto the same circle.</span></button></li><li style="--c:#c2620c"><button type="button" aria-pressed="false"><span class="n">3</span><span><b>Walk clockwise</b>The first server found owns the session.</span></button></li><li style="--c:#8a4bd0"><button type="button" aria-pressed="false"><span class="n">4</span><span><b>Add a server</b>It takes only the stretch next to it.</span></button></li></ol><button type="button" class="go">Play the steps</button></figure>
+<h2>3 additions for production</h2>
+<p><strong>Virtual nodes.</strong> Each server takes 100 to 200 points on the ring, so the load evens out and a failed server's sessions spread across many others.</p>
+<p><strong>A load cap.</strong> Each server accepts sessions up to a limit, such as 1.25x the average. Past the limit, the session moves to the next server and stays there, so it pays for 1 cold start.</p>
+<p><strong>A stable start.</strong> Put the fixed parts of the prompt first (tools, rules) and the changing parts last (the time, the newest message).</p>
+<h2>What we learned building Pretense</h2>
+<p>Pretense, the local proxy I build, swaps detected secrets and code names for stand-ins before a request leaves the laptop. That puts it in the path of the cache: a proxy that picked a new stand-in on every turn would change the start of the prompt, and every turn would pay full price.</p>
+<p>So a detected value gets the same stand-in each time, even after a restart with the same settings. Our tests send turn 1, then turn 2, and check that the swapped text of turn 1 is exactly the same both times. <strong>Anything that rewrites prompts should pass that test.</strong></p>
+<p><strong>Interview line:</strong> "I route by session on a hash ring with a load cap, and I keep the start of the prompt fixed, so each turn reuses the last one's work."</p>
+<p class="src">Sources: <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Anthropic, prompt caching</a> &middot; <a href="https://aiinferenceandoptimizations.substack.com/p/implemented-project-important-ai-f6b">Naina Chaturvedi, Prefix Caching Proxy, Nov 9, 2026</a></p><script>document.querySelectorAll('.roll').forEach(function(f){var b=[].slice.call(f.querySelectorAll('li button')),t;function show(i){f.classList.toggle('on',i>=0);b.forEach(function(x,k){x.setAttribute('aria-pressed',k===i)})}b.forEach(function(x,i){x.onclick=function(){clearInterval(t);show(x.getAttribute('aria-pressed')==='true'?-1:i)}});f.querySelector('.go').onclick=function(){clearInterval(t);var i=0;show(0);t=setInterval(function(){i++;if(i>=b.length){clearInterval(t);show(-1)}else show(i)},1400)}})</script>
+<div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
+<p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
+</main></body></html>

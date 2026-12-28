@@ -13,13 +13,19 @@ h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;colo
 h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
 .brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
 .cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
-.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}.pic{margin:24px 0}.pic img{width:100%;height:auto;border-radius:10px;border:1px solid #e3dccf}
+.roll{margin:24px 0;background:#fbf8f2;border:1px solid #e3dccf;border-radius:12px;padding:18px;font:16px/1.4 Helvetica,Arial,sans-serif}.roll figcaption{font-weight:700;font-size:19px;margin-bottom:12px}
+.roll ol{list-style:none;margin:0;padding:0}.roll li{margin:0 0 8px}.roll li button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;background:#fff;border:2px solid var(--c);border-radius:12px;cursor:pointer;transition:opacity .25s,transform .25s}
+.roll li button:focus-visible,.roll .go:focus-visible{outline:3px solid #141414;outline-offset:2px}.roll .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center}
+.roll.on li button{opacity:.4}.roll.on li button[aria-pressed=true]{opacity:1;transform:scale(1.02)}.roll b{display:block}.roll .go{font:700 15px Helvetica,Arial,sans-serif;background:#141414;color:#fff;border:0;border-radius:8px;padding:11px 18px;cursor:pointer;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.roll li button{transition:none}}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
 <body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
-<p class="kick">SDL Edition 9 &middot; Interview recap</p>
+<p class="kick">SDL Edition 9 &middot; Practice interview</p>
 <h1>A Durable Agent Session in 45 Minutes</h1>
 <p class="dek">1 event log, 1 lease and 1 idempotency key carried a 6-hour agent task through a crash.</p>
 <p class="by">By Jimmy Malhan &middot; Fri Jan 22, 2027 &middot; 1 min read</p>
-<p>The prompt: an agent works for 6 hours on 1 task. Any server may die at any minute, and the task must finish with each action done once.</p>
+<p>This is a practice example, and the candidate is made up. The prompt: an agent works for 6 hours on 1 task.</p>
+<p>Any server may die at any minute, and the task must finish with each action done once.</p>
 <p>The candidate started with 1 table, session_events, keyed by session ID and sequence number. A unique key on that pair means 2 workers can never both write event 41.</p>
 <p>Then came ownership. A worker takes a 30-second lease (a lock that expires) on the session and renews it every 10 seconds.</p>
 <p>If the worker dies, the lease runs out and another worker takes over. Each lease carries a rising number, and the log refuses writes that carry an older one, so a paused worker that wakes up late cannot add to the history.</p>
@@ -27,7 +33,7 @@ h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:
 <p>The hard part was the gap between doing and recording: a worker can send a payment and die before it writes the result. The candidate recorded the intent first, with an idempotency key, and passed the same key to the payment service on retry.</p>
 <p>For a tool without that support, the next worker checks the real state before it acts. That check narrows the gap and leaves a small one, because the first call may still be on its way.</p>
 <p>When the state is unclear and a repeat would hurt, the worker pauses and asks a person.</p>
-<p>The closing line landed: "The lease decides who may write, the log records what happened, and the key keeps a retry from acting twice."</p>
+<p>The whole design in 1 sentence: "The lease decides who may write, the log records what happened, and the key keeps a retry from acting twice."</p>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
 <p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
 </main></body></html>

@@ -3,7 +3,7 @@
 <title>Time the Backlog | SystemDesignLaws.xyz</title><meta name="description" content="Doubling the workers looks like 55 minutes. The provider&#x27;s cap makes it 120.">
 <link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-10/time-the-backlog/"><meta property="og:type" content="article"><meta property="og:title" content="Time the Backlog">
 <meta property="og:description" content="Doubling the workers looks like 55 minutes. The provider&#x27;s cap makes it 120."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-10/time-the-backlog/">
-<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://systemdesignlaws.xyz/articles/img/e10-drill.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Time the Backlog", "description": "Doubling the workers looks like 55 minutes. The provider's cap makes it 120.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-10/time-the-backlog/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
 main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
 .mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
@@ -13,7 +13,12 @@ h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;colo
 h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
 .brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
 .cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
-.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}.pic{margin:24px 0}.pic img{width:100%;height:auto;border-radius:10px;border:1px solid #e3dccf}
+.roll{margin:24px 0;background:#fbf8f2;border:1px solid #e3dccf;border-radius:12px;padding:18px;font:16px/1.4 Helvetica,Arial,sans-serif}.roll figcaption{font-weight:700;font-size:19px;margin-bottom:12px}
+.roll ol{list-style:none;margin:0;padding:0}.roll li{margin:0 0 8px}.roll li button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;background:#fff;border:2px solid var(--c);border-radius:12px;cursor:pointer;transition:opacity .25s,transform .25s}
+.roll li button:focus-visible,.roll .go:focus-visible{outline:3px solid #141414;outline-offset:2px}.roll .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center}
+.roll.on li button{opacity:.4}.roll.on li button[aria-pressed=true]{opacity:1;transform:scale(1.02)}.roll b{display:block}.roll .go{font:700 15px Helvetica,Arial,sans-serif;background:#141414;color:#fff;border:0;border-radius:8px;padding:11px 18px;cursor:pointer;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.roll li button{transition:none}}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
 <body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
 <p class="kick">SDL Edition 10 &middot; 5-minute drill</p>
 <h1>Time the Backlog</h1>
@@ -27,6 +32,7 @@ h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:
 <p>#3 With the provider's cap: 100 a minute at most, so 6,000 / (100 - 50) = 120 minutes.</p>
 <p>#4 Workers needed to reach that cap: 100 / 2 = 50.</p>
 <p>Say it in 1 sentence: "I add 10 workers instead of 40, because the provider's cap sets the speed at 100 a minute, and the backlog clears in about 2 hours."</p>
+<figure class="pic"><img src="/articles/img/e10-drill.png" width="1600" height="1302" loading="lazy" alt="The Limit Sets the Speed. Minutes to clear 6,000 tasks while 50 more arrive each minute. 40 workers: 200, 80 on paper: about 55, 80 with the limit: 120. 50 workers already reach the provider&#x27;s 100 calls a minute."></figure>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
 <p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
 </main></body></html>

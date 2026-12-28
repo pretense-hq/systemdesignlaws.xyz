@@ -3,7 +3,7 @@
 <title>Queues for Agents: Free the Worker While the Task Waits | SystemDesignLaws.xyz</title><meta name="description" content="An agent spends much of its life waiting. Park the wait outside the worker, and let a gate decide who goes next.">
 <link rel="canonical" href="https://systemdesignlaws.xyz/articles/sdl-edition-10/queues-for-agents-free-the-worker-while-the-task-waits/"><meta property="og:type" content="article"><meta property="og:title" content="Queues for Agents: Free the Worker While the Task Waits">
 <meta property="og:description" content="An agent spends much of its life waiting. Park the wait outside the worker, and let a gate decide who goes next."><meta property="og:url" content="https://systemdesignlaws.xyz/articles/sdl-edition-10/queues-for-agents-free-the-worker-while-the-task-waits/">
-<meta property="og:image" content="https://systemdesignlaws.xyz/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://systemdesignlaws.xyz/articles/img/e10-map.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Queues for Agents: Free the Worker While the Task Waits", "description": "An agent spends much of its life waiting. Park the wait outside the worker, and let a gate decide who goes next.", "url": "https://systemdesignlaws.xyz/articles/sdl-edition-10/queues-for-agents-free-the-worker-while-the-task-waits/", "author": {"@type": "Person", "name": "Jimmy Malhan"}, "publisher": {"@type": "Organization", "name": "SystemDesignLaws.xyz"}}</script><style>body{margin:0;background:#fff;color:#1d1d1f;font:18px/1.65 Georgia,serif}
 main{max-width:680px;margin:0 auto;padding:28px 20px 60px}
 .mast{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.04em;border-bottom:3px solid #141414;padding-bottom:10px}
@@ -13,12 +13,18 @@ h1{font:700 34px/1.2 Georgia,serif;margin:6px 0 10px}.dek{font-style:italic;colo
 h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:#f7f5f0;border-left:3px solid #0b6e4f;padding:14px 18px;margin:0 0 22px;font:16px/1.55 Helvetica,Arial,sans-serif}
 .brief p{margin:0 0 8px}.src{font:14px/1.5 Helvetica,Arial,sans-serif;color:#666}.src a,.cta a{color:#0b6e4f}
 .cta{border-top:1px solid #e3dccf;margin-top:34px;padding-top:18px;font:16px/1.5 Helvetica,Arial,sans-serif}
-.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
+.disc{font:italic 14px/1.5 Georgia,serif;color:#666;margin-top:22px}.pic{margin:24px 0}.pic img{width:100%;height:auto;border-radius:10px;border:1px solid #e3dccf}
+.roll{margin:24px 0;background:#fbf8f2;border:1px solid #e3dccf;border-radius:12px;padding:18px;font:16px/1.4 Helvetica,Arial,sans-serif}.roll figcaption{font-weight:700;font-size:19px;margin-bottom:12px}
+.roll ol{list-style:none;margin:0;padding:0}.roll li{margin:0 0 8px}.roll li button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;background:#fff;border:2px solid var(--c);border-radius:12px;cursor:pointer;transition:opacity .25s,transform .25s}
+.roll li button:focus-visible,.roll .go:focus-visible{outline:3px solid #141414;outline-offset:2px}.roll .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center}
+.roll.on li button{opacity:.4}.roll.on li button[aria-pressed=true]{opacity:1;transform:scale(1.02)}.roll b{display:block}.roll .go{font:700 15px Helvetica,Arial,sans-serif;background:#141414;color:#fff;border:0;border-radius:8px;padding:11px 18px;cursor:pointer;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.roll li button{transition:none}}ul.idx{padding-left:20px}ul.idx li{margin:0 0 8px}</style></head>
 <body><main><div class="mast"><a href="https://systemdesignlaws.xyz/">SystemDesignLaws.xyz</a> &middot; <a href="https://systemdesignlaws.xyz/articles/">Articles</a></div>
 <p class="kick">SDL Edition 10 &middot; Lead article</p>
 <h1>Queues for Agents: Free the Worker While the Task Waits</h1>
 <p class="dek">An agent spends much of its life waiting. Park the wait outside the worker, and let a gate decide who goes next.</p>
 <p class="by">By Jimmy Malhan &middot; Tue Jan 26, 2027 &middot; 3 min read</p>
+<figure class="pic"><img src="/articles/img/e10-map.png" width="1600" height="1202" loading="lazy" alt="A Gate in Front of the Model. Task queue (work to do), Parked tasks (1 row each). An arrow marked next task leads to Gate (1 shared budget). An arrow marked when there is room leads to Model provider (fixed limit). A waiting task costs 1 row in a database, and 0 workers."></figure>
 <div class="brief"><h2 style="margin-top:0">Idea in Brief</h2><p><strong>The Problem.</strong> Agents (AI programs that work through a task step by step) call a model provider that caps requests and tokens (the small chunks of text a model reads and writes) per minute. When the cap is hit, a worker that sleeps and retries keeps its slot (its place to run 1 task).</p><p>A few busy customers can fill every slot with sleeping tasks.</p><p><strong>Why It Happens.</strong> A plain queue checks 1 thing: whether a worker is free. It has no view of the provider's cap, so it hands out work that is certain to wait.</p><p><strong>The Solution.</strong> Put a gate in front of each model call. When the budget is spent, the task goes back to the queue with a wake-up time, and the worker picks up other work.</p></div>
 <h2>Learn from a measured design</h2>
 <p>Researchers at TU Berlin and University College London, working with the company Forgent AI, published a gate called Backpressure on Nov 2, 2026. They built it as a plugin for Temporal (a workflow engine, software that runs long tasks step by step) and tested it with 6 customers in 3 priority classes.</p>
@@ -28,24 +34,27 @@ h2{font:700 20px Helvetica,Arial,sans-serif;margin:30px 0 8px}.brief{background:
 <p>The share of calls refused by the provider fell from 23.2% to 4.1%. LiteLLM, an off-the-shelf gateway in the same test, had fewer refusals at 1.2%, and it treated every class the same.</p>
 <p>Read the limits with the result. The provider was a simulated one, the gate ran on 1 workflow engine, and average throughput (finished calls per second) was about 10% lower.</p>
 <p>The design also assumes the cap is fixed and known, and that no other traffic uses it. The gate shares the cap fairly and leaves the cap the same size.</p>
+<figure class="pic"><img src="/articles/img/e10-result.png" width="1600" height="1102" loading="lazy" alt="The Top Class Gets Through. Successful calls per second, most important customers. Plain retries: 7.9, With the gate: 21.3. Simulated provider, 6 customers (Nov 2, 2026). Total calls per second fell about 10%."></figure>
 <h2>Step 1: ask before the call</h2>
 <p>Keep 1 shared counter for requests and 1 for tokens. Before each model call, the worker checks both and deducts the cost in 1 atomic step (all or nothing, so 2 workers can't spend the same budget).</p>
 <p>Estimate the tokens first, then correct the counter when the provider reports the real number.</p>
 <h2>Step 2: park the wait outside the worker</h2>
 <p>When the gate says wait, it also says how long. Save the task with that wake-up time in durable storage (it survives a restart) and release the slot. <strong>A waiting task should cost 1 row in a database, and 0 workers.</strong></p>
+<figure class="roll" id="steps"><figcaption>Wait Without Holding a Worker</figcaption><ol><li style="--c:#0b7a57"><button type="button" aria-pressed="false"><span class="n">1</span><span><b>Ask the gate</b>If the budget is spent, it says how long to wait.</span></button></li><li style="--c:#2f6fde"><button type="button" aria-pressed="false"><span class="n">2</span><span><b>Park the task</b>Save it with a wake-up time.</span></button></li><li style="--c:#c2620c"><button type="button" aria-pressed="false"><span class="n">3</span><span><b>Free the worker</b>It picks up other work.</span></button></li><li style="--c:#8a4bd0"><button type="button" aria-pressed="false"><span class="n">4</span><span><b>Wake and call</b>The task returns at its wake-up time.</span></button></li></ol><button type="button" class="go">Play the steps</button></figure>
 <h2>Step 3: share by class, then by customer</h2>
 <p>Give each priority class a share of the budget, and split each class fairly among its customers. Let a class borrow what another leaves idle.</p>
 <p>Serving the top class until it is empty sounds simple, and 1 busy customer in that class can then starve everyone below.</p>
 <h2>Step 4: guard your own machines too</h2>
 <p>The provider's cap is 1 limit. CPU, memory and database connections are others.</p>
-<p>Since Nov 17, 2026, my own agent sessions check the laptop's CPU and memory load before a heavy step, and wait when it is above 60%. It is the same idea at a small scale: check for room, then start.</p>
+<p>We use the same check while building Pretense, my local proxy for AI coding tools. Agents do much of that building, and since Nov 17, 2026 our rule has them check the laptop's CPU and memory load before a heavy step, and wait when it is above 60%.</p>
+<p>It is the same idea at a small scale: check for room, then start.</p>
 <h2>What the gate costs</h2>
 <p>#1 Every model call adds 1 trip to the shared counter.</p>
 <p>#2 The counter can fail, so choose the behavior in advance. The research design lets calls through when the counter is down, which keeps work moving and gives up fairness until it returns.</p>
 <p>#3 Low-priority work waits longer, so tell those customers what to expect.</p>
 <p>A team with 1 customer and spare budget can start with a plain queue and add the gate when refused calls start to show.</p>
 <p><strong>Interview line:</strong> "A task that is waiting gives its worker back, and a shared gate decides who spends the next slice of the provider's limit."</p>
-<p class="src">Sources: <a href="https://arxiv.org/abs/2611.02926">Kosorin and others, Dispatch Control for Priority-Based, Multi-Tenant Workflows, Nov 2, 2026</a></p>
+<p class="src">Sources: <a href="https://arxiv.org/abs/2611.02926">Kosorin and others, Dispatch Control for Priority-Based, Multi-Tenant Workflows, Nov 2, 2026</a></p><script>document.querySelectorAll('.roll').forEach(function(f){var b=[].slice.call(f.querySelectorAll('li button')),t;function show(i){f.classList.toggle('on',i>=0);b.forEach(function(x,k){x.setAttribute('aria-pressed',k===i)})}b.forEach(function(x,i){x.onclick=function(){clearInterval(t);show(x.getAttribute('aria-pressed')==='true'?-1:i)}});f.querySelector('.go').onclick=function(){clearInterval(t);var i=0;show(0);t=setInterval(function(){i++;if(i>=b.length){clearInterval(t);show(-1)}else show(i)},1400)}})</script>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
 <p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>
 </main></body></html>
