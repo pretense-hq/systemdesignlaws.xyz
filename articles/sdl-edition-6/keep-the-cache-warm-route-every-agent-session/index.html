@@ -34,8 +34,8 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <p class="dek">A model server remembers the prompt it has already read, so the router should send each session back to the same server.</p>
 <p class="by">By Jimmy Malhan &middot; <span data-d="2027-01-12">Tue Jan 12, 2027</span> &middot; 3 min read</p>
 <figure class="pic"><img src="/articles/img/e6-map.webp" srcset="/articles/img/e6-map-400.webp 400w, /articles/img/e6-map-640.webp 640w, /articles/img/e6-map-960.webp 960w, /articles/img/e6-map.webp 1600w" sizes="(max-width:800px) 94vw, 760px" width="1600" height="1526" loading="lazy" alt="Send Each Agent Back to Its Server. Agent A, Agent B, Agent C. An arrow marked next turn leads to Router (hash ring + load cap). An arrow marked same server leads to Server 1 (remembers A), Server 2 (remembers B), Server 3 (remembers C). A server that remembers the start of the prompt skips that work."></figure>
-<div class="brief"><h2 style="margin-top:0">Idea in Brief</h2><p><strong>The Challenge.</strong> An agent sends its whole history on every turn. When the next turn lands on a different model server, that server reads the full history again.</p><p><strong>Why It Happens.</strong> A plain load balancer spreads calls evenly and has no idea which server already holds which session.</p><p><strong>The Solution.</strong> Route by session on a hash ring, cap the load per server, and keep the start of every prompt identical.</p></div>
-<h2>What the server remembers</h2>
+<div class="brief"><h2 style="margin-top:0">Idea in Brief</h2><p><strong>The Challenge.</strong> An agent sends its whole history on every turn. When the next turn lands on a different model server, that server reads the full history again.</p><p><strong>The Reason It Happens.</strong> A plain load balancer spreads calls evenly and has no idea which server already holds which session.</p><p><strong>The Solution.</strong> Route by session on a hash ring, cap the load per server, and keep the start of every prompt identical.</p></div>
+<h2>The server's memory</h2>
 <p>A model server can keep its work on the start of a prompt in memory. This is the prefix cache (saved work on text it has already read).</p>
 <p>The next call reuses it only when the start of the prompt is the same.</p>
 <p>Hosted APIs work this way too. Anthropic's docs say a cache hit needs a 100% identical prompt segment, and a cached token costs a tenth of the normal input price or less, depending on the model (read Dec 28, 2026).</p>
@@ -58,7 +58,7 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <p><strong>Virtual nodes.</strong> Each server takes 100 to 200 points on the ring, so the load evens out and a failed server's sessions spread across many others.</p>
 <p><strong>A load cap.</strong> Each server accepts sessions up to a limit, such as 1.25x the average. Past the limit, the session moves to the next server and stays there, so it pays for 1 cold start.</p>
 <p><strong>A stable start.</strong> Put the fixed parts of the prompt first (tools, rules) and the changing parts last (the time, the newest message).</p>
-<h2>What we learned building Pretense</h2>
+<h2>Learnings from building Pretense</h2>
 <p>Pretense, the local proxy I build, swaps detected secure data and code names for placeholders before a request leaves the laptop. That puts it in the path of the cache: a proxy that picked a new placeholder on every turn would change the start of the prompt, and every turn would pay full price.</p>
 <p>So a detected value gets the same placeholder each time, even after a restart with the same settings. Our tests send turn 1, then turn 2, and check that the swapped text of turn 1 is exactly the same both times. <strong>Anything that rewrites prompts should pass that test.</strong></p>
 <p><strong>In 1 line:</strong> "I route by session on a hash ring with a load cap, and I keep the start of the prompt fixed, so each turn reuses the last one's work."</p>

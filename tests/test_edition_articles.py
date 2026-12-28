@@ -43,6 +43,7 @@ class EditionArticles(unittest.TestCase):
         for p in PAGES + [ROOT / "articles" / "index.html"]:
             self.assertNotRegex(p.read_text().lower(), r"interview|in 45 minutes", p)
             self.assertNotRegex(p.read_text(), r"[\s>]Say:|line to say|cost points", p)
+            self.assertNotRegex(p.read_text(), r"<(h[1-6]|summary|strong|figcaption)[^>]*>\s*(What|Why|How|Where|Who|When|Which)\b", p)
 
     def test_every_page_carries_the_site_icon(self):
         for f in ("favicon.svg", "favicon-48.png", "apple-touch-icon.png"):
