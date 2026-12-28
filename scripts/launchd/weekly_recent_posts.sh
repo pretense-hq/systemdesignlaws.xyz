@@ -5,14 +5,21 @@
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 WT="${TMPDIR:-/tmp}/sdl-recent-posts-wt"
-BRANCH="chore/recent-posts-$(date +%Y%m%d)"
+BRANCH="chore/recent-posts-$(date +%Y%m%d-%H%M)"
 FEED_URL="https://newsletter.systemdesignlaws.xyz/feed"
+
+# Put the generated files back so a plain "git worktree remove" succeeds. Any other
+# change someone left there still makes that command refuse, and nothing is lost.
+restore_generated() {
+  git -C "$WT" checkout -q HEAD -- recent-posts.json index.html
+  rm -f "$WT/feed.xml"
+}
 
 cd "$REPO"
 git fetch -q origin main
-[ -d "$WT" ] && git worktree remove "$WT"
+if [ -d "$WT" ]; then restore_generated; git worktree remove "$WT"; fi
 git worktree add -q -b "$BRANCH" "$WT" origin/main
-trap 'cd "$REPO" && git worktree remove "$WT"' EXIT
+trap 'cd "$REPO" && restore_generated && git worktree remove "$WT"' EXIT
 cd "$WT"
 
 curl -sfL "$FEED_URL" -o feed.xml
@@ -26,7 +33,7 @@ if git diff --quiet -- index.html && [ "$(git diff -U0 -- recent-posts.json | co
   # Remove the worktree first (a checked-out branch cannot be deleted), then
   # delete the unchanged branch with -d only (never force).
   trap - EXIT
-  cd "$REPO" && git worktree remove "$WT"
+  cd "$REPO" && restore_generated && git worktree remove "$WT"
   git branch -d "$BRANCH" >/dev/null 2>&1 || echo "branch $BRANCH kept (git branch -d refused)"
   exit 0
 fi

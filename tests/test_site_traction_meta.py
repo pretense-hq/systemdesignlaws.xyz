@@ -25,13 +25,13 @@ class SiteMeta(unittest.TestCase):
     def test_json_ld_parses(self):
         m = re.search(r'<script type="application/ld\+json">(.*?)</script>', HTML, re.S)
         self.assertIsNotNone(m)
-        data = json.loads(m.group(1))
-        self.assertEqual(data["@type"], "WebSite")
+        data = next(n for n in json.loads(m.group(1))["@graph"] if n["@type"] == "WebSite")
         self.assertEqual(data["url"], "https://systemdesignlaws.xyz/")
 
     def test_every_newsletter_link_is_tagged(self):
         links = re.findall(r'href="(https://newsletter\.systemdesignlaws\.xyz[^"]*)"', HTML)
-        self.assertGreaterEqual(len(links), 10)
+        # Floor only guards against an empty match; the homepage carries 5 subscribe links.
+        self.assertGreaterEqual(len(links), 5)
         for url in links:
             self.assertIn("utm_source=sdl_site", url, url)
 

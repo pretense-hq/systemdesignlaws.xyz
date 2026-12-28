@@ -1,4 +1,4 @@
-# Your AI Gateway Logs Are a Credential Store
+# AI Gateway Logs Are a Credential Store
 
 **Correction, December 27, 2026:** this issue said LiteLLM believed its GitHub tokens leaked through gateway logs. On October 23, 2026, before this issue was published, LiteLLM [corrected that account](https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain): the first token came from a different service, reached with an admin key that had been left in a public repository and never revoked. The advice on what to log still stands.
 
