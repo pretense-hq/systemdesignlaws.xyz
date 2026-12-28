@@ -7,7 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGIN = "https://" + (ROOT / "CNAME").read_text().strip()
-PAGES = sorted(p for p in (ROOT / "articles").glob("sdl-edition-*/*/index.html"))
+FILES = sorted((ROOT / "articles").glob("sdl-edition-*/*/index.html"))
+MOVED = [p for p in FILES if 'http-equiv="refresh"' in p.read_text()]
+PAGES = [p for p in FILES if p not in MOVED]
 
 
 class EditionArticles(unittest.TestCase):
@@ -21,11 +23,25 @@ class EditionArticles(unittest.TestCase):
 
     def test_sitemap_and_index_list_every_page_once(self):
         locs = [e.text for e in ET.parse(ROOT / "sitemap.xml").getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-        idx = (ROOT / "articles" / "index.html").read_text()
+        page = (ROOT / "articles" / "index.html").read_text()
+        idx = re.sub(r'<section class="hl">.*?</section>', "", page, flags=re.S)  # the carousel repeats lead articles
+        self.assertNotEqual(idx, page)
         for p in PAGES:
             url = f"{ORIGIN}/{p.parent.relative_to(ROOT).as_posix()}/"
             self.assertEqual(locs.count(url), 1, url)
             self.assertEqual(idx.count(f'href="{url}"'), 1, url)
+
+    def test_moved_pages_forward_to_a_real_article_and_stay_unlisted(self):
+        self.assertEqual(len(MOVED), 9)
+        listed = (ROOT / "sitemap.xml").read_text() + (ROOT / "articles" / "index.html").read_text()
+        for p in MOVED:
+            to = re.search(r'content="0; url=/(articles/[^"]+/)"', p.read_text()).group(1)
+            self.assertIn(ROOT / to / "index.html", PAGES, p)
+            self.assertNotIn(p.parent.relative_to(ROOT).as_posix() + "/", listed)
+
+    def test_articles_carry_zero_interview_prep(self):
+        for p in PAGES + [ROOT / "articles" / "index.html"]:
+            self.assertNotRegex(p.read_text().lower(), r"interview|in 45 minutes", p)
 
     def test_zero_em_dashes_and_banned_claims(self):
         for p in PAGES:

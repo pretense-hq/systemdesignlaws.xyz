@@ -55,7 +55,7 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <h2>Sync vs async: the failover trade</h2>
 <p>With async replication, the leader confirms a commit before any follower has it, so a crash can drop the last commits; the gap grows with the lag at failover time. With sync replication, each commit waits for the standby, so data loss needs both machines to fail together, and every commit pays a network round trip.</p>
 <p>The common middle ground: 1 synchronous follower in-region for durability, plus async followers for read scale and a remote region for disaster recovery.</p>
-<p><strong>Interview line:</strong> "Followers add read capacity; I name the lag and pick a read rule per screen, and payments read from the leader."</p>
+<p><strong>In 1 line:</strong> "Followers add read capacity; I name the lag and pick a read rule per screen, and payments read from the leader."</p>
 <p class="src">Sources: <a href="https://www.postgresql.org/docs/current/warm-standby.html">PostgreSQL documentation, Log-Shipping Standby Servers</a></p>
 <div class="cta">Get the next edition in the inbox: <a href="https://newsletter.systemdesignlaws.xyz/subscribe?utm_source=sdl_site&utm_medium=web&utm_campaign=article">subscribe to System Design Laws</a>.</div>
 <p class="disc">Disclosure: I build <a href="https://pretense.ai/?utm_source=sdl_site&amp;utm_medium=web&amp;utm_campaign=article">Pretense</a>, a local proxy that swaps detected API keys and code identifiers for stand-ins before an AI coding request goes out from the laptop.</p>

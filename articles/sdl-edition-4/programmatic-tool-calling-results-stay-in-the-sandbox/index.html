@@ -35,7 +35,7 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <p class="by">By Jimmy Malhan &middot; <span data-d="2027-01-05">Tue Jan 5, 2027</span> &middot; 1 min read</p>
 <p>In the classic agent loop, the model calls 1 tool, reads the full result, then calls the next, so every result passes through the context window (the model's working memory).</p>
 <p>Programmatic tool calling flips that: the model writes 1 script that calls many tools inside a code execution container. The Claude API docs state it plainly: "Tool results from programmatic calls are not added to Claude's context: Only the final code output is." The same docs report, on agentic search benchmarks, an average 11% performance gain with 24% fewer input tokens.</p>
-<p>3 design notes for the interview:</p>
+<p>3 design notes:</p>
 <p>#1 The script is now a data filter, so print aggregates and IDs, and fetch details on demand.</p>
 <p>#2 The docs warn about code injection when a tool result is run as code, so treat every tool result as untrusted data.</p>
 <p>#3 The docs list the feature as built on code execution containers with data retained up to 30 days, and outside zero data retention, so name retention in the design.</p>
