@@ -43,6 +43,13 @@ class EditionArticles(unittest.TestCase):
         for p in PAGES + [ROOT / "articles" / "index.html"]:
             self.assertNotRegex(p.read_text().lower(), r"interview|in 45 minutes", p)
 
+    def test_every_page_carries_the_site_icon(self):
+        for f in ("favicon.svg", "favicon-48.png", "apple-touch-icon.png"):
+            self.assertTrue((ROOT / f).stat().st_size > 100, f)
+        for p in FILES + [ROOT / "index.html", ROOT / "articles" / "index.html"]:
+            t = p.read_text()
+            self.assertEqual((t.count('href="/favicon.svg"'), t.count('rel="apple-touch-icon"')), (1, 1), p)
+
     def test_zero_em_dashes_and_banned_claims(self):
         for p in PAGES:
             t = p.read_text()
