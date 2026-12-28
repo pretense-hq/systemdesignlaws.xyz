@@ -1,0 +1,17 @@
+# GitHub Pages turns the .md files into pages. Sent issues stay live; working files and old drafts stay off the site.
+include:
+  - .well-known
+exclude:
+  - CLAUDE.md
+  - README.md
+  - CONTRIBUTING.md
+  - newsletter/curriculum.md
+  - docs
+  - tests
+  - newsletter/README.md
+  - newsletter/TALK_RULES.md
+  - newsletter/agents
+  - newsletter/backlog.json
+  - newsletter/docs
+  - newsletter/drafts
+  - newsletter/scripts

@@ -42,6 +42,7 @@ class EditionArticles(unittest.TestCase):
     def test_articles_carry_zero_interview_prep(self):
         for p in PAGES + [ROOT / "articles" / "index.html"]:
             self.assertNotRegex(p.read_text().lower(), r"interview|in 45 minutes", p)
+            self.assertNotRegex(p.read_text(), r"[\s>]Say:|line to say|cost points", p)
 
     def test_every_page_carries_the_site_icon(self):
         for f in ("favicon.svg", "favicon-48.png", "apple-touch-icon.png"):

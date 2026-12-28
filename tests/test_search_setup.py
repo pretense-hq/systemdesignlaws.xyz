@@ -73,7 +73,12 @@ class StandardsAudit(unittest.TestCase):
     def test_root_files(self):
         self.assertIn("Contact: mailto:", (ROOT / ".well-known" / "security.txt").read_text())
         self.assertIn("noindex", (ROOT / "404.html").read_text())
-        for f in (".nojekyll", "favicon.ico"):
+        cfg = (ROOT / "_config.yml").read_text()
+        self.assertIn("- .well-known", cfg)
+        self.assertIn("- newsletter/drafts", cfg)
+        self.assertNotIn("newsletter/sent", cfg)
+        self.assertFalse((ROOT / ".nojekyll").exists())
+        for f in ("404.html", "favicon.ico"):
             self.assertTrue((ROOT / f).exists(), f)
         self.assertEqual((ROOT / "sitemap.xml").read_text().count("<lastmod>"), len(LOCS))
 
