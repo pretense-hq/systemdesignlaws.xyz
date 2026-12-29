@@ -13,6 +13,11 @@ PAGES = [p for p in FILES if p not in MOVED]
 
 
 class EditionArticles(unittest.TestCase):
+    def test_pretense_description_names_claude_code(self):
+        old = re.compile(r"AI coding request|before an AI request|(?:proxy|guard) for AI coding")
+        files = [*FILES, ROOT / "index.html", ROOT / "articles" / "index.html", ROOT / "llms.txt"]
+        self.assertEqual([], [f.relative_to(ROOT).as_posix() for f in files if old.search(f.read_text())])
+
     def test_pages_exist(self):
         self.assertGreaterEqual(len(PAGES), 30)
 
