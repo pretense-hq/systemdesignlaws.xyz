@@ -2,7 +2,7 @@
 
 > System Design Laws is a free newsletter on AI systems in production. Each edition draws 1 real system and shows its numbers.
 
-Written by Jimmy Malhan. Jimmy also builds Pretense, a local guard for AI coding tools, and articles that mention it say so.
+Written by Jimmy Malhan. Jimmy also builds Pretense, a local proxy for Claude Code, and articles that mention it say so.
 
 ## Main pages
 
