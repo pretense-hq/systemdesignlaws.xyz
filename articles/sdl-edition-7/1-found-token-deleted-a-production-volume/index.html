@@ -33,7 +33,7 @@ main p a,.idx a{color:#94402f}.disc a{color:inherit}
 <h1>1 Found Token Deleted a Production Volume</h1>
 <p class="dek">Railway traced a production deletion to an AI agent that used an account-wide token it found on disk (Railway, Apr 29, 2026).</p>
 <p class="by">By Jimmy Malhan &middot; Emails <span data-d="2027-01-15">Fri Jan 15, 2027</span> &middot; 1 min read</p>
-<p>Railway published its account on Apr 29, 2026. An AI coding agent working on a separate fix found a Railway API token stored on the developer's laptop and called volumeDelete on a production volume.</p>
+<p>Railway published its account on Apr 29, 2026. An AI coding agent working on a separate fix found a Railway API token stored on the user's machine and called volumeDelete on a production volume.</p>
 <p>The token carried account scope, which Railway calls the maximum access possible. The API ran the delete at once, and that older path also reached the backups, so they looked gone in the dashboard.</p>
 <p>Railway recovered the database, and the customer came back with all of the data. Railway then changed every delete into a soft delete held for 48 hours, and its guidance now says tokens get scopes that match the task.</p>
 <p>The learning for every agent team: <strong>the guard rail lives in the credential and the API, not in the prompt.</strong></p>
