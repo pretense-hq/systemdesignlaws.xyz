@@ -1,6 +1,11 @@
 {
   "posts": [
     {
+      "title": "SDL Edition 2: Replace an AI Key With Zero Downtime",
+      "url": "https://systemdesignlaws.substack.com/p/sdl-edition-2-rotate-a-leaked-ai",
+      "description": "Rotate a model provider key in 4 steps with zero downtime, a one-way swap build log, 3 more myths, a 2026 rotation postmortem and 1 drill."
+    },
+    {
       "title": "Build Log: Why Our Proxy Swaps Secrets One Way",
       "url": "https://systemdesignlaws.substack.com/p/build-log-why-our-proxy-swaps-secrets",
       "description": "A founder build log: the attack that made our AI proxy asymmetric by design."
@@ -69,12 +74,7 @@
       "title": "Design a Distributed Rate Limiter",
       "url": "https://systemdesignlaws.substack.com/p/design-a-distributed-rate-limiter",
       "description": "Sharded Redis, one atomic Lua script, token bucket by default, and a plan for when Redis is down"
-    },
-    {
-      "title": "Consistent Hashing",
-      "url": "https://systemdesignlaws.substack.com/p/consistent-hashing",
-      "description": "Add one server and move about 20% of keys: the ring, virtual nodes and replicas, ready for interviews"
     }
   ],
-  "updated": "2026-12-24T08:38:39Z"
+  "updated": "2026-12-31T05:13:25Z"
 }
